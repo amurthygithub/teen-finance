@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Module 01: Time Value of Money — Interactive Lesson &amp; Lab</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --panel-alt: #162032;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-dark: #0284c7;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+    --purple: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    padding: 0.85rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  .badge {
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--panel-alt);
+    color: var(--text);
+    padding: 0.45rem 0.85rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  button.primary {
+    background: var(--accent-dark);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  button.primary:hover { background: var(--accent); color: #0f172a; }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .progress-bar {
+    display: flex;
+    gap: 4px;
+    padding: 0.5rem 1.5rem;
+    background: var(--panel-alt);
+    border-bottom: 1px solid var(--border);
+  }
+  .step-pip {
+    flex: 1;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--border);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .step-pip.active { background: var(--accent); }
+  .step-pip.done { background: var(--green); }
+
+  #sandbox-drawer {
+    display: none;
+    background: #0b1120;
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+  }
+  #sandbox-drawer.open { display: block; }
+  .sandbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .formula-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+  }
+  .formula-box h4 { margin: 0 0 0.35rem; color: var(--accent); font-size: 0.85rem; }
+  .formula-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: var(--bg);
+    padding: 0.35rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    color: var(--amber);
+    display: inline-block;
+    margin-bottom: 0.4rem;
+  }
+
+  main {
+    flex: 1;
+    max-width: 1240px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+  @media (max-width: 860px) {
+    main { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .concept-tag {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+  h1 { margin: 0 0 0.85rem; font-size: 1.55rem; line-height: 1.25; }
+  p { margin: 0 0 0.9rem; color: #cbd5e1; }
+  .callout {
+    background: rgba(56, 189, 248, 0.08);
+    border-left: 3px solid var(--accent);
+    padding: 0.85rem 1rem;
+    border-radius: 0 8px 8px 0;
+    margin: 0.75rem 0;
+    font-size: 0.92rem;
+  }
+  .callout strong { color: var(--accent); }
+
+  .control-group { margin-bottom: 1rem; }
+  .control-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+    color: var(--muted);
+  }
+  .control-label span.val { color: var(--text); font-family: monospace; font-size: 0.95rem; }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  input[type="number"] {
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 1rem;
+    font-family: monospace;
+  }
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 0.75rem;
+    margin: 1rem 0;
+  }
+  .stat-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.8rem;
+  }
+  .stat-card .lbl { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; }
+  .stat-card .num { font-size: 1.25rem; font-weight: 700; margin-top: 0.2rem; }
+  .num.green { color: var(--green); }
+  .num.amber { color: var(--amber); }
+  .num.accent { color: var(--accent); }
+  .num.purple { color: var(--purple); }
+
+  .choice-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.55rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.92rem;
+  }
+  .choice-btn:hover { border-color: var(--accent); }
+  .choice-btn.selected { border-color: var(--accent); background: rgba(56, 189, 248, 0.12); }
+  .choice-btn.correct { border-color: var(--green); background: rgba(16, 185, 129, 0.15); color: #ecfdf5; }
+  .choice-btn.wrong { border-color: var(--rose); background: rgba(244, 63, 94, 0.15); }
+
+  .feedback {
+    margin-top: 0.75rem;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: rgba(16, 185, 129, 0.15); border: 1px solid var(--green); color: #a7f3d0; }
+  .feedback.err { background: rgba(244, 63, 94, 0.15); border: 1px solid var(--rose); color: #fecdd3; }
+
+  footer {
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    padding: 0.9rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .slide-counter { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+  svg { width: 100%; height: auto; background: var(--bg); border-radius: 10px; border: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="badge">FINANCE 101 • MODULE 01</span>
+    <span>Time Value of Money</span>
+  </div>
+  <div class="header-actions">
+    <button id="toggle-sandbox" onclick="toggleSandbox()">🧮 Formula &amp; Sandbox</button>
+    <button id="copy-link" onclick="copySlideLink()">🔗 Copy Slide Link</button>
+  </div>
+</header>
+
+<div class="progress-bar" id="progress-bar"></div>
+
+<section id="sandbox-drawer">
+  <div class="sandbox-grid">
+    <div class="formula-box">
+      <h4>1. Future Value (Compounding)</h4>
+      <div class="formula-code">FV = PV × (1 + r)^t</div>
+      <p style="font-size:0.8rem;margin:0;">What money invested today grows into after <em>t</em> years at annual rate <em>r</em>.</p>
+    </div>
+    <div class="formula-box">
+      <h4>2. Present Value (Discounting)</h4>
+      <div class="formula-code">PV = FV / (1 + r)^t</div>
+      <p style="font-size:0.8rem;margin:0;">What a future payout is worth in today's dollars.</p>
+    </div>
+    <div class="formula-box">
+      <h4>3. Rule of 72</h4>
+      <div class="formula-code">Years to Double ≈ 72 / r%</div>
+      <p style="font-size:0.8rem;margin:0;">Quick mental math for doubling time (e.g., 72 / 8 = 9 years).</p>
+    </div>
+    <div class="formula-box">
+      <h4>Quick Sandbox Calculator</h4>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-bottom:6px;">
+        <input type="number" id="sb-pv" value="1000" title="Present Value ($)" oninput="calcSandbox()" />
+        <input type="number" id="sb-r" value="8" title="Annual Rate (%)" oninput="calcSandbox()" />
+        <input type="number" id="sb-t" value="10" title="Years" oninput="calcSandbox()" />
+      </div>
+      <div id="sb-out" style="font-size:0.82rem;color:var(--green);font-weight:700;">FV: $2,158.92 | PV of $1,000: $463.19</div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="card" id="concept-pane"></section>
+  <section class="card" id="lab-pane"></section>
+</main>
+
+<footer>
+  <button id="prev-btn" onclick="goSlide(currentSlide - 1)">← Previous</button>
+  <span class="slide-counter" id="slide-counter">Slide 1 of 8</span>
+  <button class="primary" id="next-btn" onclick="goSlide(currentSlide + 1)">Next →</button>
+</footer>
+
+<script>
+const fmt = (n) => "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmtInt = (n) => "$" + Math.round(n).toLocaleString("en-US");
+
+let currentSlide = 0;
+const completed = new Set();
+
+const SLIDES = [
+  {
+    tag: "01 • The Core Principle",
+    title: "Now vs. Later: Why Today's Dollar Wins",
+    concept: `
+      <p>Suppose a relative offers you a deal: <strong>$500 today</strong> or <strong>$650 in 3 years</strong>. Which one is actually better?</p>
+      <p>A dollar today is worth more than a dollar tomorrow for three reasons:</p>
+      <ul>
+        <li><strong>Earning Potential:</strong> Cash today can be invested immediately to earn interest or dividends.</li>
+        <li><strong>Inflation:</strong> Prices rise over time, so $500 buys more sneakers, gas, or food today than in 3 years.</li>
+        <li><strong>Certainty:</strong> Cash in your hand has zero risk of someone backing out later.</li>
+      </ul>
+      <div class="callout">
+        <strong>Key Idea:</strong> To compare money across different points in time, you have to move them to the <em>same</em> point in time using an interest rate.
+      </div>
+    `,
+    renderLab: () => `
+      <div>
+        <div class="concept-tag">Interactive Dilemma Lab</div>
+        <h3 style="margin-top:0;">Can You Beat the Delayed Payout?</h3>
+        <p style="font-size:0.9rem;">Adjust the annual return you think you could earn if you took the <strong>$500 today</strong> and invested it.</p>
+        <div class="control-group">
+          <div class="control-label"><span>Your Annual Investment Return (r)</span><span class="val" id="s1-r-val">8.0%</span></div>
+          <input type="range" id="s1-r" min="0" max="15" step="0.5" value="8" oninput="updateS1()" />
+        </div>
+        <div class="control-group">
+          <div class="control-label"><span>Years Until Delayed Payout (t)</span><span class="val" id="s1-t-val">3 years</span></div>
+          <input type="range" id="s1-t" min="1" max="10" step="1" value="3" oninput="updateS1()" />
+        </div>
+        <div class="stat-row">
+          <div class="stat-card">
+            <div class="lbl">$500 Invested Today</div>
+            <div class="num green" id="s1-fv">$629.86</div>
+          </div>
+          <div class="stat-card">
+            <div class="lbl">Delayed Offer</div>
+            <div class="num amber">$650.00</div>
+          </div>
+          <div class="stat-card">
+            <div class="lbl">Break-Even Rate</div>
+            <div class="num accent" id="s1-be">9.14%</div>
+          </div>
+        </div>
+        <div class="callout" id="s1-verdict"></div>
+      </div>
+    `,
+    onMount: () => { window.updateS1(); completed.add(0); }
+  },
+  {
+    tag: "02 • The Snowball Effect",
+    title: "Simple vs. Compound Growth",
+    concept: `
+      <p><strong>Simple interest</strong> pays you a percentage only on your original deposit (your <em>principal</em>). Growth is a straight line.</p>
+      <p><strong>Compound interest</strong> pays you interest on your original deposit <em>plus</em> all the interest you've already earned. Your money starts making its own money.</p>
+      <div class="callout">
+        <strong>The Formula:</strong><br/>
+        <code>FV = PV × (1 + r)^t</code><br/>
+        Because time (<code>t</code>) is an exponent, doubling your time horizon does far more than double your money.
+      </div>
+    `,
+    renderLab: () => `
+      <div>
+        <div class="concept-tag">Growth Curve Visualizer</div>
+        <h3 style="margin-top:0;">Linear vs. Exponential</h3>
+        <div class="control-group">
+          <div class="control-label"><span>Starting Cash (PV)</span><span class="val" id="s2-pv-val">$1,000</span></div>
+          <input type="range" id="s2-pv" min="500" max="5000" step="250" value="1000" oninput="updateS2()" />
+        </div>
+        <div class="control-group">
+          <div class="control-label"><span>Annual Return (r)</span><span class="val" id="s2-r-val">9%</span></div>
+          <input type="range" id="s2-r" min="2" max="15" step="1" value="9" oninput="updateS2()" />
+        </div>
+        <div class="control-group">
+          <div class="control-label"><span>Time Horizon (t)</span><span class="val" id="s2-t-val">30 years</span></div>
+          <input type="range" id="s2-t" min="5" max="40" step="1" value="30" oninput="updateS2()" />
+        </div>
+        <svg id="s2-svg" viewBox="0 0 420 180"></svg>
+        <div class="stat-row">
+          <div class="stat-card"><div class="lbl">Simple Interest</div><div class="num amber" id="s2-simple">$3,700</div></div>
+          <div class="stat-card"><div class="lbl">Compound Interest</div><div class="num green" id="s2-comp">$13,268</div></div>
+          <div class="stat-card"><div class="lbl">"Interest on Interest" Bonus</div><div class="num accent" id="s2-diff">+$9,568</div></div>
+        </div>
+      </div>
+    `,
+    onMount: () => { window.updateS2(); completed.add(1); }
+  },
+  {
+    tag: "03 • Practice Check 01",
+    title: "Summer Job Compounding Challenge",
+    concept: `
+      <p>Let's put the Future Value formula into practice with a real scenario.</p>
+      <p><strong>The Problem:</strong> You earn <strong>$2,000</strong> from a summer internship and invest it in a broad stock market index fund averaging <strong>8% per year</strong>. You leave it untouched until you turn 35 (<strong>18 years</strong> later).</p>
+      <p>How much will that single summer paycheck grow into?</p>
+      <button onclick="document.getElementById('s3-hint').style.display='block'">💡 Show Step-by-Step Hint</button>
+      <div id="s3-hint" class="callout" style="display:none;margin-top:0.75rem;">
+        1. Identify variables: <code>PV = 2000</code>, <code>r = 0.08</code>, <code>t = 18</code><br/>
+        2. Compute growth factor: <code>(1.08)^18 ≈ 3.996</code><br/>
+        3. Multiply by <code>$2,000</code>.
+      </div>
+    `,
+    renderLab: () => `
+      <div>
+        <div class="concept-tag">Check Your Calculation</div>
+        <h3 style="margin-top:0;">Enter Your Answer (Nearest Dollar)</h3>
+        <p style="font-size:0.9rem;">Use the Formula &amp; Sandbox calculator in the top bar or your own calculator.</p>
+        <div class="control-group">
+          <label class="control-label"><span>Future Value after 18 years ($)</span></label>
+          <input type="number" id="s3-ans" placeholder="e.g. 7500" />
+        </div>
+        <button class="primary" onclick="checkS3()">Submit Answer</button>
+        <div id="s3-fb" class="feedback"></div>
+        <div id="s3-breakdown" style="display:none;margin-top:1rem;">
+          <div class="stat-row">
+            <div class="stat-card"><div class="lbl">Your Cash Put In</div><div class="num amber">$2,000.00</div></div>
+            <div class="stat-card"><div class="lbl">Free Compound Growth</div><div class="num green">$5,992.04</div></div>
+            <div class="stat-card"><div class="lbl">Total at Age 35</div><div class="num accent">$7,992.04</div></div>
+          </div>
+        </div>
+      </div>
+    `,
+    onMount: () => {}
+  },
+  {
+    tag: "04 • The Teen Superpower",
+    title: "Why Starting at 16 Beats Starting at 26",
+    concept: `
+      <p>As a teenager, you have an asset billionaires can't buy: <strong>decades of runway</strong>.</p>
+      <p>Compare two investors earning <strong>9% annually</strong>:</p>
+      <ul>
+        <li><strong>Maya (Early Starter):</strong> Invests <strong>$100/month</strong> from age 15 to 25 (10 years), then <em>stops contributing completely</em> and lets it sit until 65.</li>
+        <li><strong>Leo (Late Starter):</strong> Waits until age 25, then invests <strong>$100/month</strong> every single month for 40 years until age 65.</li>
+      </ul>
+      <div class="callout">
+        <strong>Notice:</strong> Maya only puts in $12,000 of her own cash. Leo puts in $48,000—four times as much!
+      </div>
+    `,
+    renderLab: () => `
+      <div>
+        <div class="concept-tag">Age 15 to 65 Wealth Race</div>
+        <h3 style="margin-top:0;">Adjust Monthly Contribution &amp; Rate</h3>
+        <div class="control-group">
+          <div class="control-label"><span>Monthly Investment</span><span class="val" id="s4-m-val">$100/mo</span></div>
+          <input type="range" id="s4-m" min="50" max="500" step="25" value="100" oninput="updateS4()" />
+        </div>
+        <div class="control-group">
+          <div class="control-label"><span>Annual Return (r)</span><span class="val" id="s4-r-val">9%</span></div>
+          <input type="range" id="s4-r" min="5" max="12" step="0.5" value="9" oninput="updateS4()" />
+        </div>
+        <div class="stat-row">
+          <div class="stat-card">
+            <div class="lbl">Maya (Invested 10 yrs)</div>
+            <div class="num green" id="s4-maya">$609,450</div>
+            <div style="font-size:0.75rem;color:var(--muted);" id="s4-maya-in">Out of pocket: $12,000</div>
+          </div>
+          <div class="stat-card">
+            <div class="lbl">Leo (Invested 40 yrs)</div>
+            <div class="num purple" id="s4-leo">$468,132</div>
+            <div style="font-size:0.75rem;color:var(--muted);" id="s4-leo-in">Out of pocket: $48,000</div>
+          </div>
+        </div>
+        <div class="callout" id="s4-note"></div>
+      </div>
+    `,
+    onMount: () => { window.updateS4(); completed.add(3); }
+  },
+  {
+    tag: "05 • Mental Math & Scam Detector",
+    title: "The Rule of 72",
+    concept: `
+      <p>Need to know how fast an investment doubles without pulling out a calculator? Divide <strong>72</strong> by the annual interest rate.</p>
+      <div class="callout">
+        <strong>Years to Double ≈ 72 ÷ Interest Rate (%)</strong><br/>
+        • At <strong>6%</strong>: 72 ÷ 6 = <strong>12 years</strong> to double.<br/>
+        • At <strong>9%</strong>: 72 ÷ 9 = <strong>8 years</strong> to double.<br/>
+        • At <strong>24% credit card debt</strong>: 72 ÷ 24 = <strong>3 years</strong> for your debt to double!
+      </div>
+      <p>It also works in reverse: if someone promises to double your money in 2 years, they're claiming a 36% annual return—a huge red flag for a scam.</p>
+    `,
+    renderLab: () => `
+      <div>
+        <div class="concept-tag">4-Round Rapid Challenge</div>
+        <h3 style="margin-top:0;" id="s5-q-title">Round 1 of 4</h3>
+        <p id="s5-q-text" style="font-weight:600;color:var(--text);"></p>
+        <div id="s5-choices"></div>
+        <div id="s5-fb" class="feedback"></div>
+        <button id="s5-next" style="display:none;margin-top:0.75rem;" onclick="nextS5()">Next Question →</button>
+      </div>
+    `,
+    onMount: () => { window.initS5(); }
+  },
+  {
+    tag: "06 • The Time Machine in Reverse",
+    title: "Present Value (Discounting)",
+    concept: `
+      <p>So far we moved money <em>forward</em> into the future. Now let's run the time machine in reverse: <strong>Discounting</strong>.</p>
+      <p>Suppose you win an esports tournament offering <strong>$10,000</strong>—but the prize is paid out <strong>5 years from now</strong>. How much is that promise worth in today's dollars?</p>
+      <div class="callout">
+        <strong>Present Value Formula:</strong><br/>
+        <code>PV = FV / (1 + r)^t</code><br/>
+        Instead of multiplying by <code>(1 + r)^t</code>, we <em>divide</em> by it. The higher the discount rate <code>r</code>, the less patient we are—and the less future money is worth today.
+      </div>
+    `,
+    renderLab: () => `
+      <div>
+        <div class="concept-tag">Prize Payout Evaluator</div>
+        <h3 style="margin-top:0;">Discount a $10,000 Future Prize</h3>
+        <div class="control-group">
+          <div class="control-label"><span>Years Until Payout (t)</span><span class="val" id="s6-t-val">5 years</span></div>
+          <input type="range" id="s6-t" min="1" max="20" step="1" value="5" oninput="updateS6()" />
+        </div>
+        <div class="control-group">
+          <div class="control-label"><span>Discount Rate / Opportunity Cost (r)</span><span class="val" id="s6-r-val">8%</span></div>
+          <input type="range" id="s6-r" min="2" max="15" step="0.5" value="8" oninput="updateS6()" />
+        </div>
+        <div class="stat-row">
+          <div class="stat-card"><div class="lbl">Future Face Value</div><div class="num amber">$10,000.00</div></div>
+          <div class="stat-card"><div class="lbl">True Value Today (PV)</div><div class="num green" id="s6-pv">$6,805.83</div></div>
+          <div class="stat-card"><div class="lbl">Time Discount Lost</div><div class="num" style="color:var(--rose);" id="s6-lost">-$3,194.17</div></div>
+        </div>
+        <p style="font-size:0.88rem;" id="s6-explain"></p>
+      </div>
+    `,
+    onMount: () => { window.updateS6(); completed.add(5); }
+  },
+  {
+    tag: "07 • Practice Check 02",
+    title: "Valuing a Graduation Promise",
+    concept: `
+      <p>Let's test discounting with a real-world negotiation.</p>
+      <p><strong>The Problem:</strong> Your uncle promises to give you <strong>$5,000</strong> when you graduate college in <strong>4 years</strong>. If your money could otherwise earn <strong>7% per year</strong>, what is the Present Value of his promise today?</p>
+      <button onclick="document.getElementById('s7-hint').style.display='block'">💡 Show Step-by-Step Hint</button>
+      <div id="s7-hint" class="callout" style="display:none;margin-top:0.75rem;">
+        1. Formula: <code>PV = 5000 / (1.07)^4</code><br/>
+        2. <code>(1.07)^4 ≈ 1.3108</code><br/>
+        3. Divide <code>5000 ÷ 1.3108</code>.
+      </div>
+    `,
+    renderLab: () => `
+      <div>
+        <div class="concept-tag">Check Your Calculation</div>
+        <h3 style="margin-top:0;">Enter Present Value (Nearest Dollar)</h3>
+        <div class="control-group">
+          <label class="control-label"><span>Present Value Today ($)</span></label>
+          <input type="number" id="s7-ans" placeholder="e.g. 3800" />
+        </div>
+        <button class="primary" onclick="checkS7()">Submit Answer</button>
+        <div id="s7-fb" class="feedback"></div>
+      </div>
+    `,
+    onMount: () => {}
+  },
+  {
+    tag: "08 • Final Boss Battle",
+    title: "Real-World Teen Money Decisions",
+    concept: `
+      <p>You've mastered Future Value, the Rule of 72, and Present Value. Now apply all three to beat the final 3 real-world scenarios.</p>
+      <p>Think like an investor: compare opportunity costs, check doubling times, and discount future promises back to today.</p>
+      <div class="callout">
+        <strong>Completion Goal:</strong> Solve all 3 scenarios to unlock your Module 01 Completion Summary.
+      </div>
+    `,
+    renderLab: () => `
+      <div>
+        <div class="concept-tag">Final Boss • 3 Scenarios</div>
+        <h3 style="margin-top:0;" id="s8-title">Scenario 1 of 3</h3>
+        <p id="s8-prompt" style="color:var(--text);font-weight:500;"></p>
+        <div id="s8-options"></div>
+        <div id="s8-fb" class="feedback"></div>
+        <button id="s8-next" style="display:none;margin-top:0.75rem;" onclick="nextS8()">Continue →</button>
+      </div>
+    `,
+    onMount: () => { window.initS8(); }
+  }
+];
+
+function renderProgress() {
+  const bar = document.getElementById("progress-bar");
+  bar.innerHTML = SLIDES.map((_, i) => {
+    const cls = i === currentSlide ? "step-pip active" : (completed.has(i) ? "step-pip done" : "step-pip");
+    return `<div class="${cls}" title="Slide ${i + 1}" onclick="goSlide(${i})"></div>`;
+  }).join("");
+}
+
+function goSlide(idx) {
+  if (idx < 0 || idx >= SLIDES.length) return;
+  currentSlide = idx;
+  window.location.hash = `slide-${idx + 1}`;
+  const s = SLIDES[idx];
+  document.getElementById("concept-pane").innerHTML = `
+    <div>
+      <div class="concept-tag">${s.tag}</div>
+      <h1>${s.title}</h1>
+      ${s.concept}
+    </div>
+  `;
+  document.getElementById("lab-pane").innerHTML = s.renderLab();
+  document.getElementById("slide-counter").textContent = `Slide ${idx + 1} of ${SLIDES.length}`;
+  document.getElementById("prev-btn").disabled = idx === 0;
+  document.getElementById("next-btn").disabled = idx === SLIDES.length - 1;
+  renderProgress();
+  if (s.onMount) s.onMount();
+}
+
+function toggleSandbox() {
+  document.getElementById("sandbox-drawer").classList.toggle("open");
+}
+
+function calcSandbox() {
+  const pv = parseFloat(document.getElementById("sb-pv").value) || 0;
+  const r = (parseFloat(document.getElementById("sb-r").value) || 0) / 100;
+  const t = parseFloat(document.getElementById("sb-t").value) || 0;
+  const fv = pv * Math.pow(1 + r, t);
+  const disc = pv / Math.pow(1 + r, t);
+  document.getElementById("sb-out").textContent = `FV: ${fmt(fv)} | PV of ${fmtInt(pv)}: ${fmt(disc)}`;
+}
+
+function copySlideLink() {
+  const url = window.location.href;
+  navigator.clipboard?.writeText(url);
+  const btn = document.getElementById("copy-link");
+  btn.textContent = "✓ Copied!";
+  setTimeout(() => btn.textContent = "🔗 Copy Slide Link", 1600);
+}
+
+window.updateS1 = () => {
+  const r = parseFloat(document.getElementById("s1-r").value) / 100;
+  const t = parseInt(document.getElementById("s1-t").value, 10);
+  document.getElementById("s1-r-val").textContent = (r * 100).toFixed(1) + "%";
+  document.getElementById("s1-t-val").textContent = t + (t === 1 ? " year" : " years");
+  const fv = 500 * Math.pow(1 + r, t);
+  const be = (Math.pow(650 / 500, 1 / t) - 1) * 100;
+  document.getElementById("s1-fv").textContent = fmt(fv);
+  document.getElementById("s1-be").textContent = be.toFixed(2) + "%";
+  const verdict = document.getElementById("s1-verdict");
+  if (fv >= 650) {
+    verdict.innerHTML = `<strong>Take the $500 today!</strong> At ${(r*100).toFixed(1)}%, your $500 grows to <strong>${fmt(fv)}</strong>, beating the $650 delayed payout.`;
+  } else {
+    verdict.innerHTML = `<strong>Wait for the $650</strong> (if guaranteed). Your $500 only reaches <strong>${fmt(fv)}</strong>—you'd need at least <strong>${be.toFixed(2)}%</strong> annual return to tie.`;
+  }
+};
+
+window.updateS2 = () => {
+  const pv = parseFloat(document.getElementById("s2-pv").value);
+  const r = parseFloat(document.getElementById("s2-r").value) / 100;
+  const t = parseInt(document.getElementById("s2-t").value, 10);
+  document.getElementById("s2-pv-val").textContent = fmtInt(pv);
+  document.getElementById("s2-r-val").textContent = Math.round(r * 100) + "%";
+  document.getElementById("s2-t-val").textContent = t + " years";
+
+  const simpleEnd = pv * (1 + r * t);
+  const compEnd = pv * Math.pow(1 + r, t);
+  document.getElementById("s2-simple").textContent = fmtInt(simpleEnd);
+  document.getElementById("s2-comp").textContent = fmtInt(compEnd);
+  document.getElementById("s2-diff").textContent = "+" + fmtInt(compEnd - simpleEnd);
+
+  const svg = document.getElementById("s2-svg");
+  const W = 420, H = 180, pad = 22;
+  let compPts = [], simpPts = [];
+  for (let yr = 0; yr <= t; yr++) {
+    const x = pad + (yr / t) * (W - 2 * pad);
+    const yC = H - pad - ((pv * Math.pow(1 + r, yr)) / compEnd) * (H - 2 * pad);
+    const yS = H - pad - ((pv * (1 + r * yr)) / compEnd) * (H - 2 * pad);
+    compPts.push(`${x.toFixed(1)},${yC.toFixed(1)}`);
+    simpPts.push(`${x.toFixed(1)},${yS.toFixed(1)}`);
+  }
+  svg.innerHTML = `
+    <polyline fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="5,4" points="${simpPts.join(" ")}" />
+    <polyline fill="none" stroke="#10b981" stroke-width="3" points="${compPts.join(" ")}" />
+    <text x="26" y="24" fill="#10b981" font-size="11" font-weight="bold">Compound (${fmtInt(compEnd)})</text>
+    <text x="26" y="40" fill="#f59e0b" font-size="11">Simple (${fmtInt(simpleEnd)})</text>
+  `;
+};
+
+window.checkS3 = () => {
+  const val = parseFloat(document.getElementById("s3-ans").value);
+  const fb = document.getElementById("s3-fb");
+  const target = 2000 * Math.pow(1.08, 18);
+  fb.classList.add("show");
+  if (Math.abs(val - target) <= 15) {
+    fb.className = "feedback show ok";
+    fb.innerHTML = `<strong>Spot on!</strong> $2,000 × (1.08)^18 = <strong>$7,992.04</strong>. Nearly $6,000 of that came purely from compounding.`;
+    document.getElementById("s3-breakdown").style.display = "block";
+    completed.add(2);
+    renderProgress();
+  } else {
+    fb.className = "feedback show err";
+    fb.innerHTML = `Not quite. Try calculating <code>2000 × (1.08 ^ 18)</code> using the Formula &amp; Sandbox calculator above.`;
+  }
+};
+
+window.updateS4 = () => {
+  const m = parseFloat(document.getElementById("s4-m").value);
+  const r = parseFloat(document.getElementById("s4-r").value) / 100;
+  const rm = r / 12;
+  document.getElementById("s4-m-val").textContent = fmtInt(m) + "/mo";
+  document.getElementById("s4-r-val").textContent = (r * 100).toFixed(1) + "%";
+
+  const mayaAt25 = m * ((Math.pow(1 + rm, 120) - 1) / rm);
+  const mayaAt65 = mayaAt25 * Math.pow(1 + rm, 480);
+  const leoAt65 = m * ((Math.pow(1 + rm, 480) - 1) / rm);
+
+  document.getElementById("s4-maya").textContent = fmtInt(mayaAt65);
+  document.getElementById("s4-maya-in").textContent = `Out of pocket: ${fmtInt(m * 120)}`;
+  document.getElementById("s4-leo").textContent = fmtInt(leoAt65);
+  document.getElementById("s4-leo-in").textContent = `Out of pocket: ${fmtInt(m * 480)}`;
+
+  const note = document.getElementById("s4-note");
+  if (mayaAt65 > leoAt65) {
+    note.innerHTML = `<strong>Maya wins by ${fmtInt(mayaAt65 - leoAt65)}</strong> even though she stopped investing at age 25 and contributed 75% less cash!`;
+  } else {
+    note.innerHTML = `At lower rates, Leo's 40 years of extra deposits catch up—slide the return up to 8–9% (historical stock average) to see Maya pull ahead.`;
+  }
+};
+
+const S5_QS = [
+  {
+    q: "An index fund averages 8% per year. Roughly how many years does it take to double your money?",
+    opts: ["6 years", "9 years", "12 years"],
+    ans: 1,
+    exp: "72 ÷ 8 = 9 years. Every 9 years your balance roughly doubles!"
+  },
+  {
+    q: "An influencer DMs you promising to double your $500 in 3 years guaranteed. What annual return are they claiming?",
+    opts: ["12% per year", "24% per year", "36% per year"],
+    ans: 1,
+    exp: "72 ÷ 3 years = 24% per year guaranteed—more than double the stock market's historical average. Classic scam red flag."
+  },
+  {
+    q: "You carry a $1,000 balance on a credit card charging 18% interest. How fast does that debt double if unpaid?",
+    opts: ["4 years", "6 years", "8 years"],
+    ans: 0,
+    exp: "72 ÷ 18 = 4 years. Compound interest works against you brutally on high-interest debt."
+  },
+  {
+    q: "Inflation is averaging 3% per year. Roughly how many years until prices double (cutting your cash's buying power in half)?",
+    opts: ["12 years", "18 years", "24 years"],
+    ans: 2,
+    exp: "72 ÷ 3 = 24 years. That's why keeping long-term savings in 0% cash loses purchasing power."
+  }
+];
+let s5Idx = 0, s5Score = 0;
+window.initS5 = () => { s5Idx = 0; s5Score = 0; renderS5(); };
+function renderS5() {
+  const item = S5_QS[s5Idx];
+  document.getElementById("s5-q-title").textContent = `Round ${s5Idx + 1} of ${S5_QS.length} • Score: ${s5Score}`;
+  document.getElementById("s5-q-text").textContent = item.q;
+  document.getElementById("s5-fb").className = "feedback";
+  document.getElementById("s5-next").style.display = "none";
+  document.getElementById("s5-choices").innerHTML = item.opts.map((o, i) =>
+    `<button class="choice-btn" onclick="pickS5(${i}, this)">${o}</button>`
+  ).join("");
+}
+window.pickS5 = (choice, btn) => {
+  const item = S5_QS[s5Idx];
+  const btns = document.querySelectorAll("#s5-choices .choice-btn");
+  btns.forEach(b => b.disabled = true);
+  const fb = document.getElementById("s5-fb");
+  if (choice === item.ans) {
+    btn.classList.add("correct");
+    s5Score++;
+    fb.className = "feedback show ok";
+    fb.innerHTML = `<strong>Correct!</strong> ${item.exp}`;
+  } else {
+    btn.classList.add("wrong");
+    btns[item.ans].classList.add("correct");
+    fb.className = "feedback show err";
+    fb.innerHTML = `<strong>Not quite.</strong> ${item.exp}`;
+  }
+  const nextBtn = document.getElementById("s5-next");
+  nextBtn.style.display = "inline-block";
+  nextBtn.textContent = s5Idx < S5_QS.length - 1 ? "Next Question →" : "Finish Challenge";
+  if (s5Idx === S5_QS.length - 1) { completed.add(4); renderProgress(); }
+};
+window.nextS5 = () => {
+  if (s5Idx < S5_QS.length - 1) { s5Idx++; renderS5(); }
+  else {
+    document.getElementById("s5-q-title").textContent = `Challenge Complete! Score: ${s5Score}/${S5_QS.length}`;
+    document.getElementById("s5-q-text").textContent = "You can now estimate doubling times and spot unrealistic return claims in seconds.";
+    document.getElementById("s5-choices").innerHTML = `<button onclick="initS5()">↻ Play Again</button>`;
+    document.getElementById("s5-next").style.display = "none";
+  }
+};
+
+window.updateS6 = () => {
+  const t = parseInt(document.getElementById("s6-t").value, 10);
+  const r = parseFloat(document.getElementById("s6-r").value) / 100;
+  document.getElementById("s6-t-val").textContent = t + (t === 1 ? " year" : " years");
+  document.getElementById("s6-r-val").textContent = (r * 100).toFixed(1) + "%";
+  const pv = 10000 / Math.pow(1 + r, t);
+  document.getElementById("s6-pv").textContent = fmt(pv);
+  document.getElementById("s6-lost").textContent = "-" + fmt(10000 - pv);
+  document.getElementById("s6-explain").textContent =
+    `If someone offered you ${fmt(pv)} cash today instead of waiting ${t} years for $10,000, both choices are mathematically equal at a ${(r*100).toFixed(1)}% return.`;
+};
+
+window.checkS7 = () => {
+  const val = parseFloat(document.getElementById("s7-ans").value);
+  const fb = document.getElementById("s7-fb");
+  const target = 5000 / Math.pow(1.07, 4);
+  fb.classList.add("show");
+  if (Math.abs(val - target) <= 15) {
+    fb.className = "feedback show ok";
+    fb.innerHTML = `<strong>Nailed it!</strong> $5,000 / (1.07)^4 = <strong>$3,814.48</strong>. Any cash offer today above $3,815 beats waiting 4 years.`;
+    completed.add(6);
+    renderProgress();
+  } else {
+    fb.className = "feedback show err";
+    fb.innerHTML = `Close, check your math: divide <code>5000</code> by <code>(1.07 ^ 4)</code>.`;
+  }
+};
+
+const S8_SCENARIOS = [
+  {
+    title: "Scenario 1 of 3 • The Used Car vs. Index Fund",
+    prompt: "You saved $4,000. You can buy a reliable $3,000 car and invest $1,000 at 8% for 10 years, OR spend all $4,000 on a flashier car. What is the true 10-year opportunity cost of upgrading to the flashier car?",
+    opts: ["$1,000 (just the price difference)", "$2,159 (the future value of that $1,000)", "$4,000 (the whole car)"],
+    ans: 1,
+    exp: "$1,000 × (1.08)^10 = $2,158.92. Every extra dollar spent today costs you its future compounded value."
+  },
+  {
+    title: "Scenario 2 of 3 • Summer Lifeguard Roth IRA",
+    prompt: "At age 17, you put $3,000 of summer earnings into a Roth IRA growing at 9% annually. Using the Rule of 72, roughly how many times will that $3,000 double by age 65 (48 years later)?",
+    opts: ["3 times (~$24,000)", "6 times (~$192,000)", "10 times (~$3,000,000)"],
+    ans: 1,
+    exp: "72 ÷ 9 = 8 years per double. Over 48 years, that's 48 ÷ 8 = 6 doublings ($3k → $6k → $12k → $24k → $48k → $96k → ~$192k)!"
+  },
+  {
+    title: "Scenario 3 of 3 • Sneaker Flip vs. Treasury Note",
+    prompt: "A friend asks to borrow $500 today and promises to pay you back $560 in 2 years. Meanwhile, a safe 2-year savings bond pays 6% per year. Which gives you more money after 2 years?",
+    opts: ["The 6% savings bond ($561.80)", "Your friend's deal ($560.00)", "They are identical"],
+    ans: 0,
+    exp: "$500 × (1.06)^2 = $561.80—and the bond carries almost zero risk compared to lending to a friend!"
+  }
+];
+let s8Idx = 0, s8Score = 0;
+window.initS8 = () => { s8Idx = 0; s8Score = 0; renderS8(); };
+function renderS8() {
+  const sc = S8_SCENARIOS[s8Idx];
+  document.getElementById("s8-title").textContent = sc.title;
+  document.getElementById("s8-prompt").textContent = sc.prompt;
+  document.getElementById("s8-fb").className = "feedback";
+  document.getElementById("s8-next").style.display = "none";
+  document.getElementById("s8-options").innerHTML = sc.opts.map((o, i) =>
+    `<button class="choice-btn" onclick="pickS8(${i}, this)">${o}</button>`
+  ).join("");
+}
+window.pickS8 = (choice, btn) => {
+  const sc = S8_SCENARIOS[s8Idx];
+  const btns = document.querySelectorAll("#s8-options .choice-btn");
+  btns.forEach(b => b.disabled = true);
+  const fb = document.getElementById("s8-fb");
+  if (choice === sc.ans) {
+    btn.classList.add("correct");
+    s8Score++;
+    fb.className = "feedback show ok";
+    fb.innerHTML = `<strong>Great call!</strong> ${sc.exp}`;
+  } else {
+    btn.classList.add("wrong");
+    btns[sc.ans].classList.add("correct");
+    fb.className = "feedback show err";
+    fb.innerHTML = `<strong>Not quite.</strong> ${sc.exp}`;
+  }
+  const nextBtn = document.getElementById("s8-next");
+  nextBtn.style.display = "inline-block";
+  nextBtn.textContent = s8Idx < S8_SCENARIOS.length - 1 ? "Next Scenario →" : "Complete Module 01 🏆";
+};
+window.nextS8 = () => {
+  if (s8Idx < S8_SCENARIOS.length - 1) { s8Idx++; renderS8(); }
+  else {
+    completed.add(7);
+    renderProgress();
+    document.getElementById("s8-title").textContent = "🏆 Module 01 Complete!";
+    document.getElementById("s8-prompt").innerHTML = `You scored <strong>${s8Score} / ${S8_SCENARIOS.length}</strong> on the Final Boss Battle and completed <strong>${completed.size} / ${SLIDES.length}</strong> slides.`;
+    document.getElementById("s8-options").innerHTML = `
+      <div class="callout">
+        <strong>Ready for Module 02:</strong> Next up in the curriculum—<em>Inflation &amp; Purchasing Power</em> or <em>Index Funds &amp; Asset Classes</em>.
+      </div>
+      <button onclick="initS8()">↻ Replay Boss Battle</button>
+    `;
+    document.getElementById("s8-next").style.display = "none";
+  }
+};
+
+const hashMatch = window.location.hash.match(/slide-(\d+)/);
+const startSlide = hashMatch ? Math.min(Math.max(parseInt(hashMatch[1], 10) - 1, 0), SLIDES.length - 1) : 0;
+goSlide(startSlide);
+</script>
+</body>
+</html>
