@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Module 01: Time Value of Money — First-Principles Interactive Curriculum</title>
+<title>Module 01: Time Value of Money — Interactive Lesson &amp; Practice</title>
 <style>
   :root {
     --bg: #0b1120;
@@ -32,7 +32,7 @@
     flex-direction: column;
   }
 
-  /* Top Navigation Bar */
+  /* Header */
   header {
     background: var(--surface);
     border-bottom: 1px solid var(--border);
@@ -53,9 +53,9 @@
   .week-pill {
     padding: 0.2rem 0.65rem;
     border-radius: 999px;
-    font-size: 0.74rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
   }
   .week-pill.w1 {
@@ -98,6 +98,11 @@
     background: rgba(16, 185, 129, 0.16);
     color: #6ee7b7;
   }
+  button.danger-subtle {
+    border-color: rgba(244, 63, 94, 0.4);
+    color: #fda4af;
+    background: rgba(244, 63, 94, 0.08);
+  }
   button:disabled { opacity: 0.4; cursor: not-allowed; }
 
   /* Curriculum Map Strip */
@@ -111,13 +116,13 @@
   }
   .lesson-chip {
     flex: 1;
-    min-width: 110px;
-    padding: 0.45rem 0.6rem;
+    min-width: 118px;
+    padding: 0.5rem 0.65rem;
     border-radius: 8px;
     border: 1px solid var(--border);
     background: var(--bg);
     color: var(--muted);
-    font-size: 0.76rem;
+    font-size: 0.77rem;
     font-weight: 700;
     text-align: left;
     display: flex;
@@ -126,17 +131,11 @@
   }
   .lesson-chip.active {
     border-color: var(--accent);
-    background: rgba(56, 189, 248, 0.12);
+    background: rgba(56, 189, 248, 0.14);
     color: var(--text);
   }
-  .lesson-chip.done {
-    border-color: var(--green);
-  }
-  .lesson-chip .chip-sub {
-    font-size: 0.68rem;
-    font-weight: 600;
-    opacity: 0.85;
-  }
+  .lesson-chip.done { border-color: var(--green); }
+  .lesson-chip .chip-sub { font-size: 0.68rem; font-weight: 600; opacity: 0.85; }
 
   /* Scratchpad Drawer */
   #scratchpad-drawer {
@@ -153,9 +152,7 @@
     max-width: 960px;
     margin: 0 auto;
   }
-  @media (max-width: 720px) {
-    .scratch-grid { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 720px) { .scratch-grid { grid-template-columns: 1fr; } }
   .scratch-card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -164,7 +161,7 @@
   }
   .scratch-card h4 { margin: 0 0 0.4rem; color: var(--accent); font-size: 0.84rem; }
 
-  /* Main Split-Screen Layout */
+  /* Main Split Layout */
   main {
     flex: 1;
     max-width: 1360px;
@@ -176,9 +173,7 @@
     gap: 1.5rem;
     align-items: start;
   }
-  @media (max-width: 960px) {
-    main { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 960px) { main { grid-template-columns: 1fr; } }
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -186,17 +181,13 @@
     padding: 1.6rem;
   }
 
-  /* First-Principles Pedagogical Scaffolding Cards */
+  /* First-Principles Scaffolding */
   .fp-section {
     margin-bottom: 1.15rem;
     padding-bottom: 1rem;
     border-bottom: 1px solid rgba(42, 57, 88, 0.7);
   }
-  .fp-section:last-child {
-    margin-bottom: 0;
-    padding-bottom: 0;
-    border-bottom: none;
-  }
+  .fp-section:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
   .fp-label {
     display: inline-block;
     font-size: 0.72rem;
@@ -212,21 +203,16 @@
   .fp-label.mech { background: rgba(245, 158, 11, 0.14); color: var(--amber); }
   .fp-label.ex { background: rgba(16, 185, 129, 0.14); color: var(--green); }
 
-  h1 { margin: 0.25rem 0 0.85rem; font-size: 1.52rem; line-height: 1.25; }
+  h1 { margin: 0.25rem 0 0.85rem; font-size: 1.5rem; line-height: 1.25; }
   p { margin: 0 0 0.75rem; color: var(--text-secondary); font-size: 0.95rem; }
 
-  .def-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.55rem;
-    margin-top: 0.4rem;
-  }
+  .def-grid { display: grid; grid-template-columns: 1fr; gap: 0.5rem; margin-top: 0.35rem; }
   .def-item {
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 0.65rem 0.85rem;
-    font-size: 0.9rem;
+    font-size: 0.89rem;
   }
   .def-item strong { color: var(--text); }
 
@@ -236,7 +222,7 @@
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 0.8rem 0.95rem;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     color: #e2e8f0;
     margin: 0.45rem 0;
     line-height: 1.55;
@@ -256,8 +242,9 @@
     gap: 0.5rem;
     border-bottom: 1px solid var(--border);
     padding-bottom: 0.75rem;
-    margin-bottom: 1.1rem;
+    margin-bottom: 1rem;
     flex-wrap: wrap;
+    align-items: center;
   }
   .tab-btn {
     background: var(--bg);
@@ -283,8 +270,8 @@
     margin-left: 0.35rem;
   }
 
-  /* Controls & Inputs */
-  .control-group { margin-bottom: 0.95rem; }
+  /* Controls & Visual Bars */
+  .control-group { margin-bottom: 0.9rem; }
   .control-label {
     display: flex;
     justify-content: space-between;
@@ -309,33 +296,60 @@
 
   .stat-row {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-    gap: 0.75rem;
-    margin: 0.95rem 0;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 0.7rem;
+    margin: 0.85rem 0;
   }
   .stat-card {
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 0.85rem;
+    padding: 0.8rem;
   }
-  .stat-card .lbl { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
-  .stat-card .num { font-size: 1.22rem; font-weight: 700; margin-top: 0.2rem; }
+  .stat-card .lbl { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; }
+  .stat-card .num { font-size: 1.18rem; font-weight: 700; margin-top: 0.2rem; }
   .num.green { color: var(--green); }
   .num.amber { color: var(--amber); }
   .num.accent { color: var(--accent); }
   .num.purple { color: var(--purple); }
 
-  /* 20-Problem Practice Grid */
+  .bar-visual {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    margin: 0.75rem 0;
+  }
+  .bar-track {
+    height: 12px;
+    background: var(--surface-elevated);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 0.35rem;
+  }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+
+  /* Mastery Strip & 20-Question Grid */
+  .mastery-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.55rem 0.8rem;
+    margin-bottom: 0.8rem;
+    font-size: 0.8rem;
+  }
   .q-grid {
     display: grid;
     grid-template-columns: repeat(10, 1fr);
     gap: 5px;
     margin-bottom: 1rem;
   }
-  @media (max-width: 560px) {
-    .q-grid { grid-template-columns: repeat(5, 1fr); }
-  }
+  @media (max-width: 560px) { .q-grid { grid-template-columns: repeat(5, 1fr); } }
   .q-pill {
     padding: 0.36rem 0;
     text-align: center;
@@ -346,20 +360,9 @@
     border: 1px solid var(--border);
     color: var(--muted);
   }
-  .q-pill.active {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: rgba(56, 189, 248, 0.15);
-  }
-  .q-pill.solved {
-    border-color: var(--green);
-    color: #ecfdf5;
-    background: rgba(16, 185, 129, 0.22);
-  }
-  .q-pill.wrong-attempt {
-    border-color: var(--rose);
-    color: #fecdd3;
-  }
+  .q-pill.active { border-color: var(--accent); color: var(--accent); background: rgba(56, 189, 248, 0.15); }
+  .q-pill.solved { border-color: var(--green); color: #ecfdf5; background: rgba(16, 185, 129, 0.22); }
+  .q-pill.wrong-attempt { border-color: var(--rose); color: #fecdd3; }
 
   .problem-box {
     background: var(--bg);
@@ -377,12 +380,7 @@
     color: var(--amber);
     margin-bottom: 0.65rem;
   }
-  .input-row {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-top: 0.5rem;
-  }
+  .input-row { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
   .unit-tag {
     background: var(--surface-elevated);
     border: 1px solid var(--border);
@@ -428,11 +426,7 @@
   }
   .answer-key-box strong { color: #c4b5fd; }
 
-  .key-list {
-    max-height: 480px;
-    overflow-y: auto;
-    padding-right: 0.35rem;
-  }
+  .key-list { max-height: 480px; overflow-y: auto; padding-right: 0.35rem; }
   .key-item {
     background: var(--bg);
     border: 1px solid var(--border);
@@ -488,7 +482,8 @@
   <div class="header-actions">
     <button id="toggle-scratch" onclick="toggleScratch()">🧮 Scratchpad</button>
     <button id="teacher-key-btn" onclick="handleTeacherUnlockBtn()">🔒 Answer Key</button>
-    <button id="copy-link" onclick="copySlideLink()">🔗 Copy Lesson Link</button>
+    <button class="danger-subtle" onclick="resetAllProgress()">↺ Reset Progress</button>
+    <button id="copy-link" onclick="copySlideLink()">🔗 Copy Link</button>
   </div>
 </header>
 
@@ -497,7 +492,7 @@
 <section id="scratchpad-drawer">
   <div class="scratch-grid">
     <div class="scratch-card">
-      <h4>Arithmetic Scratchpad</h4>
+      <h4>Arithmetic Scratchpad (+, −, ×, ÷, %, ^, parentheses)</h4>
       <div style="display:flex;gap:0.5rem;">
         <input type="text" id="calc-expr" placeholder="e.g. 250 + 250 * (0.06 - 0.04)" onkeydown="if(event.key==='Enter') runScratchCalc()" />
         <button class="primary" onclick="runScratchCalc()">=</button>
@@ -505,8 +500,8 @@
       <div id="calc-res" style="margin-top:0.5rem;font-family:monospace;color:var(--green);font-weight:700;">Result: —</div>
     </div>
     <div class="scratch-card">
-      <h4>Notes / Rough Work</h4>
-      <textarea rows="2" placeholder="Write intermediate steps here..."></textarea>
+      <h4>Student Rough Work</h4>
+      <textarea rows="2" placeholder="Jot down intermediate steps here..."></textarea>
     </div>
   </div>
 </section>
@@ -515,7 +510,7 @@
   <div class="modal-card">
     <div class="fp-label def">Instructor Access</div>
     <h3 style="margin:0.2rem 0 0.5rem;">Unlock Full Answers &amp; Explanations</h3>
-    <p style="font-size:0.88rem;margin-bottom:0.85rem;">Enter the weekly instructor password to reveal step-by-step explanations and full answer keys across all 140 problems.</p>
+    <p style="font-size:0.88rem;margin-bottom:0.85rem;">Enter the weekly instructor password to view step-by-step explanations and full answer keys.</p>
     <input type="password" id="pw-input" placeholder="Enter password..." onkeydown="if(event.key==='Enter') verifyPassword()" />
     <div id="pw-err" style="color:var(--rose);font-size:0.83rem;font-weight:600;margin-top:0.45rem;display:none;">Incorrect password.</div>
     <div style="display:flex;gap:0.5rem;justify-content:flex-end;margin-top:1rem;">
@@ -537,17 +532,15 @@
 </footer>
 
 <script>
-/* =========================================================================
-   WEEKLY INSTRUCTOR PASSWORD (Change this single string each week)
-   ========================================================================= */
 const WEEKLY_ANSWER_PASSWORD = "Maahi!43";
+const STORAGE_KEY = "tvm_first_principles_v2_state";
 
 let answersUnlocked = false;
 const fmt = (n) => "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const fmtInt = (n) => "$" + Math.round(n).toLocaleString("en-US");
 
 let currentSlide = 0;
-let activeTab = "learn"; // "learn" (Simulator), "quiz" (20 Calculation Problems), or "answerkey" (when unlocked)
+let activeTab = "learn";
 const currentQIdx = [0, 0, 0, 0, 0, 0, 0];
 const solvedSets = [new Set(), new Set(), new Set(), new Set(), new Set(), new Set(), new Set()];
 const wrongSets = [new Set(), new Set(), new Set(), new Set(), new Set(), new Set(), new Set()];
@@ -555,17 +548,117 @@ const lastInputs = [{}, {}, {}, {}, {}, {}, {}];
 const lastStatus = [{}, {}, {}, {}, {}, {}, {}];
 const clueShown = [{}, {}, {}, {}, {}, {}, {}];
 
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      currentSlide,
+      currentQIdx,
+      solved: solvedSets.map(s => Array.from(s)),
+      wrong: wrongSets.map(s => Array.from(s)),
+      lastInputs,
+      lastStatus,
+      clueShown
+    }));
+  } catch {}
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    if (typeof d.currentSlide === "number") currentSlide = Math.min(Math.max(d.currentSlide, 0), 6);
+    if (Array.isArray(d.currentQIdx)) d.currentQIdx.forEach((v, i) => { if (typeof v === "number") currentQIdx[i] = v; });
+    if (Array.isArray(d.solved)) d.solved.forEach((arr, i) => { if (Array.isArray(arr)) solvedSets[i] = new Set(arr); });
+    if (Array.isArray(d.wrong)) d.wrong.forEach((arr, i) => { if (Array.isArray(arr)) wrongSets[i] = new Set(arr); });
+    if (Array.isArray(d.lastInputs)) d.lastInputs.forEach((obj, i) => { if (obj) lastInputs[i] = obj; });
+    if (Array.isArray(d.lastStatus)) d.lastStatus.forEach((obj, i) => { if (obj) lastStatus[i] = obj; });
+    if (Array.isArray(d.clueShown)) d.clueShown.forEach((obj, i) => { if (obj) clueShown[i] = obj; });
+  } catch {}
+}
+
+function resetAllProgress() {
+  if (!confirm("Reset all solved questions and progress across all 7 lessons?")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  for (let i = 0; i < 7; i++) {
+    currentQIdx[i] = 0;
+    solvedSets[i].clear();
+    wrongSets[i].clear();
+    lastInputs[i] = {};
+    lastStatus[i] = {};
+    clueShown[i] = {};
+  }
+  goSlide(0);
+}
+
 /* =========================================================================
-   20 NUMERIC PRACTICE PROBLEMS PER LESSON (7 × 20 = 140 PROBLEMS)
-   - prompt: word problem requiring calculation
-   - unit: "$", "%", "years", or "times"
-   - ans: exact numeric answer
-   - tol: tolerance
-   - clue: VAGUE directional clue (never reveals the formula or plugged numbers)
-   - exp: FULL step-by-step explanation (revealed only after password unlock)
+   SAFE ARITHMETIC PARSER (No dynamic Function() / eval)
+   ========================================================================= */
+function safeEvalMath(exprStr) {
+  const s = exprStr.replace(/(\d+(?:\.\d+)?)%/g, "($1/100)").replace(/\s+/g, "");
+  let pos = 0;
+  function parseExpr() {
+    let val = parseTerm();
+    while (pos < s.length && (s[pos] === "+" || s[pos] === "-")) {
+      const op = s[pos++];
+      const rhs = parseTerm();
+      val = op === "+" ? val + rhs : val - rhs;
+    }
+    return val;
+  }
+  function parseTerm() {
+    let val = parsePower();
+    while (pos < s.length && (s[pos] === "*" || s[pos] === "/")) {
+      const op = s[pos++];
+      const rhs = parsePower();
+      if (op === "/") {
+        if (rhs === 0) throw new Error("Division by zero");
+        val = val / rhs;
+      } else {
+        val = val * rhs;
+      }
+    }
+    return val;
+  }
+  function parsePower() {
+    let base = parseUnary();
+    if (pos < s.length && s[pos] === "^") {
+      pos++;
+      const exp = parsePower();
+      base = Math.pow(base, exp);
+    }
+    return base;
+  }
+  function parseUnary() {
+    if (s[pos] === "+") { pos++; return parseUnary(); }
+    if (s[pos] === "-") { pos++; return -parseUnary(); }
+    return parsePrimary();
+  }
+  function parsePrimary() {
+    if (s[pos] === "(") {
+      pos++;
+      const val = parseExpr();
+      if (s[pos] !== ")") throw new Error("Missing )");
+      pos++;
+      return val;
+    }
+    const start = pos;
+    while (pos < s.length && /[0-9.]/.test(s[pos])) pos++;
+    if (start === pos) throw new Error("Unexpected token");
+    const num = parseFloat(s.slice(start, pos));
+    if (Number.isNaN(num)) throw new Error("Invalid number");
+    return num;
+  }
+  const result = parseExpr();
+  if (pos !== s.length || !Number.isFinite(result)) throw new Error("Parse error");
+  return result;
+}
+
+/* =========================================================================
+   140 NUMERIC PRACTICE PROBLEMS (20 PER LESSON, DISTINCT SCENARIOS)
    ========================================================================= */
 const LESSON_QUIZZES = [
-  // LESSON 0 (Week 1 • Taught Today): Physical Money vs. Real Value of Money (20 problems)
+  // Lesson 0: Physical Money vs. Real Value (20 problems)
   [
     { prompt: "You start with $100 in an account paying 5% interest per year while inflation is 6% per year. How much PHYSICAL MONEY (cash) do you have after 1 year?", unit: "$", ans: 105, tol: 0.05, clue: "Physical money only counts the dollars added by your bank's interest rate.", exp: "Ending Physical Cash = $100 + ($100 × 5%) = $100 + $5 = $105." },
     { prompt: "You start with $100 in an account paying 5% interest per year while inflation is 6% per year. What is the ENDING REAL VALUE of your money after 1 year?", unit: "$", ans: 99, tol: 0.05, clue: "Compare how fast your money grew against how fast prices rose.", exp: "Real Rate of Return = 5% − 6% = −1%. Ending Real Value = $100 + ($100 × −1%) = $100 − $1 = $99." },
@@ -589,7 +682,7 @@ const LESSON_QUIZZES = [
     { prompt: "At the end of 1 year, your $500 grew to $525 in physical cash, while inflation was 7%. What was your ENDING REAL VALUE?", unit: "$", ans: 490, tol: 0.05, clue: "First figure out what interest rate turned $500 into $525, then compare it to 7%.", exp: "$25 gain on $500 = 5% interest rate. Real Return = 5% − 7% = −2%. Ending Real Value = $500 − $10 = $490." }
   ],
 
-  // LESSON 1 (Week 1 • Taught Today): The 3 Regimes (Gain, Hold, or Lose Value) (20 problems)
+  // Lesson 1: The 3 Regimes (20 problems)
   [
     { prompt: "Start with $100. Interest rate = 6%, Inflation rate = 6%. What is the ENDING REAL VALUE after 1 year?", unit: "$", ans: 100, tol: 0.05, clue: "When two opposing forces are equal, what is the net change?", exp: "Real Return = 6% − 6% = 0%. Ending Real Value = $100 + ($100 × 0%) = $100." },
     { prompt: "Start with $100. Interest rate = 6%, Inflation rate = 6%. How much PHYSICAL MONEY do you have after 1 year?", unit: "$", ans: 106, tol: 0.05, clue: "Your bank still credits the full interest rate in dollars.", exp: "Ending Physical Cash = $100 + ($100 × 6%) = $106." },
@@ -613,7 +706,7 @@ const LESSON_QUIZZES = [
     { prompt: "Start with $500. Interest rate = 5.4%, Inflation rate = 3.4%. What is the ENDING REAL VALUE after 1 year?", unit: "$", ans: 510, tol: 0.05, clue: "Compute the net real percentage gain and apply it to $500.", exp: "Real Return = 5.4% − 3.4% = +2%. Ending Real Value = $500 + ($500 × 2%) = $510." }
   ],
 
-  // LESSON 2 (Week 1 • Taught Today): Year 2 Rollover & Changing Rates (20 problems)
+  // Lesson 2: Year 2 Rollover (20 problems)
   [
     { prompt: "Year 1 ended with $105 in PHYSICAL MONEY. In Year 2, the interest rate is 6%. How much PHYSICAL MONEY do you have at the end of Year 2?", unit: "$", ans: 111.30, tol: 0.05, clue: "Year 2 starts from Year 1's ending cash balance, not the original $100.", exp: "Year 2 Ending Cash = $105 + ($105 × 6%) = $105 + $6.30 = $111.30." },
     { prompt: "Year 1 ended with a REAL VALUE of $99. In Year 2, interest is 6% and inflation is 7%. What is the ENDING REAL VALUE at the end of Year 2?", unit: "$", ans: 98.01, tol: 0.05, clue: "Apply Year 2's real rate of return to Year 1's ending real value.", exp: "Year 2 Real Return = 6% − 7% = −1%. Ending Real Value = $99 + ($99 × −1%) = $99 − $0.99 = $98.01." },
@@ -637,7 +730,7 @@ const LESSON_QUIZZES = [
     { prompt: "Start with $250. Year 1: 8% interest, 4% inflation. Year 2: 6% interest, 6% inflation. What is the ENDING REAL VALUE after Year 2?", unit: "$", ans: 260, tol: 0.05, clue: "Calculate Year 1's real value, then see if Year 2 changes it.", exp: "Year 1 Real Value = $250 + ($250 × 4%) = $260. Year 2 Real Return = 0%, so it stays $260." }
   ],
 
-  // LESSON 3 (Week 1 • Taught Today): First-Year Word Problems Lab — Solving Every Component (20 problems)
+  // Lesson 3: 1-Year Word Problems Mastery (20 distinct component word problems)
   [
     { prompt: "Maya earns $250 mowing lawns and puts it into a youth CD paying 6% interest per year while inflation is 4%. How much PHYSICAL CASH is in her account after 1 year?", unit: "$", ans: 265, tol: 0.1, clue: "Physical cash only uses the interest rate paid by the CD.", exp: "Ending Physical Cash = $250 + ($250 × 6%) = $250 + $15 = $265." },
     { prompt: "Maya earns $250 mowing lawns and puts it into a youth CD paying 6% interest per year while inflation is 4%. What is the ENDING REAL VALUE of her money after 1 year?", unit: "$", ans: 255, tol: 0.1, clue: "Find the net real return after inflation, then apply it to $250.", exp: "Real Return = 6% − 4% = +2%. Ending Real Value = $250 + ($250 × 2%) = $255." },
@@ -661,23 +754,23 @@ const LESSON_QUIZZES = [
     { prompt: "Harper starts with $1,000, earns 7.5% interest, and faces 4.5% inflation. What is the ENDING REAL VALUE of her money after 1 year?", unit: "$", ans: 1030, tol: 0.1, clue: "Find her real rate of return and apply it to $1,000.", exp: "Real Return = 7.5% − 4.5% = +3%. Ending Real Value = $1,000 + $30 = $1,030." }
   ],
 
-  // LESSON 4 (Next Week): Compounding Over Decades — FV = PV × (1 + r)^t (20 problems)
+  // Lesson 4 (Next Week): Compounding Over Decades (20 problems)
   [
-    { prompt: "You invest $1,000 at 10% compound interest for 2 years. What is the Future Value?", unit: "$", ans: 1210, tol: 0.5, clue: "Grow the money one year at a time, compounding the first year's gain.", exp: "FV = $1,000 × (1.10)^2 = $1,000 × 1.21 = $1,210." },
-    { prompt: "You invest $500 at 10% compound interest for 2 years. What is the Future Value?", unit: "$", ans: 605, tol: 0.5, clue: "Year 1 adds 10%, and Year 2 adds 10% on the new total.", exp: "FV = $500 × (1.10)^2 = $500 × 1.21 = $605." },
+    { prompt: "You invest $1,000 at 10% compound interest for 2 years. What is the Future Value?", unit: "$", ans: 1210, tol: 0.5, clue: "Grow the money one year at a time, compounding the first year's gain.", exp: "FV = $1,000 × (1.10)^2 = $1,210." },
+    { prompt: "You invest $500 at 10% compound interest for 2 years. What is the Future Value?", unit: "$", ans: 605, tol: 0.5, clue: "Year 1 adds 10%, and Year 2 adds 10% on the new total.", exp: "FV = $500 × (1.10)^2 = $605." },
     { prompt: "You invest $1,000 at 8% compound interest for 3 years. What is the Future Value? (Round to nearest dollar)", unit: "$", ans: 1260, tol: 1, clue: "Multiply your start by the annual growth factor three times.", exp: "FV = $1,000 × (1.08)^3 = $1,259.71 ≈ $1,260." },
     { prompt: "You invest $2,000 at 6% compound interest for 5 years. What is the Future Value? (Round to nearest dollar)", unit: "$", ans: 2676, tol: 2, clue: "Use the Future Value formula with time as the exponent.", exp: "FV = $2,000 × (1.06)^5 = $2,676.45 ≈ $2,676." },
-    { prompt: "You invest $1,000 at 10% compound interest for 3 years. How much of the ending total is pure INTEREST (excluding your $1,000)?", unit: "$", ans: 331, tol: 0.5, clue: "Find the Future Value first, then subtract your original deposit.", exp: "FV = $1,000 × (1.10)^3 = $1,331. Pure interest = $1,331 − $1,000 = $331." },
+    { prompt: "You invest $1,000 at 10% compound interest for 3 years. How much of the ending total is pure INTEREST (excluding your $1,000)?", unit: "$", ans: 331, tol: 0.5, clue: "Find the Future Value first, then subtract your original deposit.", exp: "FV = $1,331. Pure interest = $1,331 − $1,000 = $331." },
     { prompt: "At age 16, you invest $1,500 at 8% compound interest for 10 years. What is the Future Value? (Round to nearest dollar)", unit: "$", ans: 3238, tol: 2, clue: "Raise (1 + rate) to the 10th power before multiplying.", exp: "FV = $1,500 × (1.08)^10 = $3,238.39 ≈ $3,238." },
     { prompt: "Compare Simple vs. Compound on $1,000 at 10% for 3 years: Compound gives $1,331. How much does SIMPLE interest give?", unit: "$", ans: 1300, tol: 0.5, clue: "Simple interest pays the same flat dollar amount each year.", exp: "Simple Interest = $1,000 + ($100 × 3) = $1,300." },
-    { prompt: "How much MORE money does compound interest earn than simple interest on $1,000 at 10% over 3 years?", unit: "$", ans: 31, tol: 0.5, clue: "Compare the two totals from $1,331 and simple interest.", exp: "$1,331 (compound) − $1,300 (simple) = $31 extra." },
-    { prompt: "You invest $400 at 5% compound interest for 2 years. What is the Future Value?", unit: "$", ans: 441, tol: 0.1, clue: "Year 1 grows by $20; Year 2 grows by 5% of $420.", exp: "FV = $400 × (1.05)^2 = $400 × 1.1025 = $441." },
+    { prompt: "How much MORE money does compound interest earn than simple interest on $1,000 at 10% over 3 years?", unit: "$", ans: 31, tol: 0.5, clue: "Compare the two totals from $1,331 and simple interest.", exp: "$1,331 − $1,300 = $31 extra." },
+    { prompt: "You invest $400 at 5% compound interest for 2 years. What is the Future Value?", unit: "$", ans: 441, tol: 0.1, clue: "Year 1 grows by $20; Year 2 grows by 5% of $420.", exp: "FV = $400 × (1.05)^2 = $441." },
     { prompt: "You invest $2,500 at 9% compound interest for 15 years. What is the Future Value? (Round to nearest dollar)", unit: "$", ans: 9106, tol: 5, clue: "Use the Scratchpad calculator with (1.09 ^ 15).", exp: "FV = $2,500 × (1.09)^15 = $9,106.21 ≈ $9,106." },
     { prompt: "A teen invests $1,000 at age 15 at 8% for 50 years (until age 65). What does that single $1,000 grow into? (Round to nearest dollar)", unit: "$", ans: 46902, tol: 20, clue: "Raise 1.08 to the 50th power—watch the exponent work!", exp: "FV = $1,000 × (1.08)^50 = $46,901.61 ≈ $46,902." },
     { prompt: "A 25-year-old invests $1,000 at 8% for 40 years (until age 65). What does that $1,000 grow into? (Round to nearest dollar)", unit: "$", ans: 21725, tol: 15, clue: "Raise 1.08 to the 40th power and multiply by $1,000.", exp: "FV = $1,000 × (1.08)^40 = $21,724.52 ≈ $21,725." },
     { prompt: "You invest $800 at 7% compound interest for 4 years. What is the Future Value? (Round to nearest dollar)", unit: "$", ans: 1049, tol: 1, clue: "Apply (1.07)^4 to your starting $800.", exp: "FV = $800 × (1.07)^4 = $1,048.64 ≈ $1,049." },
     { prompt: "You invest $3,000 at 8% compound interest for 20 years. What is the Future Value? (Round to nearest dollar)", unit: "$", ans: 13983, tol: 10, clue: "Calculate 3000 * (1.08 ^ 20).", exp: "FV = $3,000 × (1.08)^20 = $13,982.87 ≈ $13,983." },
-    { prompt: "You invest $600 at 10% compound interest for 4 years. What is the Future Value? (Round to nearest cent)", unit: "$", ans: 878.46, tol: 0.2, clue: "Multiply 600 by 1.1 four times.", exp: "FV = $600 × (1.10)^4 = $600 × 1.4641 = $878.46." },
+    { prompt: "You invest $600 at 10% compound interest for 4 years. What is the Future Value? (Round to nearest cent)", unit: "$", ans: 878.46, tol: 0.2, clue: "Multiply 600 by 1.1 four times.", exp: "FV = $600 × (1.10)^4 = $878.46." },
     { prompt: "If an investment grows from $500 to $605 in 2 years, what was the annual compound interest rate (in %)?", unit: "%", ans: 10, tol: 0.1, clue: "Test what percentage grows $500 to $550 in Year 1, and $550 to $605 in Year 2.", exp: "$500 × (1.10)^2 = $605 → 10% per year." },
     { prompt: "You invest $1,200 at 6% compound interest for 3 years. What is the Future Value? (Round to nearest dollar)", unit: "$", ans: 1429, tol: 1, clue: "Compute 1200 * (1.06 ^ 3).", exp: "FV = $1,200 × (1.06)^3 = $1,429.22 ≈ $1,429." },
     { prompt: "You invest $5,000 at 8% compound interest for 10 years. What is the Future Value? (Round to nearest dollar)", unit: "$", ans: 10795, tol: 5, clue: "Compute 5000 * (1.08 ^ 10).", exp: "FV = $5,000 × (1.08)^10 = $10,794.62 ≈ $10,795." },
@@ -685,41 +778,41 @@ const LESSON_QUIZZES = [
     { prompt: "You invest $1,000 at 9% compound interest for 8 years. What is the Future Value? (Round to nearest dollar)", unit: "$", ans: 1993, tol: 2, clue: "Compute 1000 * (1.09 ^ 8)—notice it's almost double!", exp: "FV = $1,000 × (1.09)^8 = $1,992.56 ≈ $1,993." }
   ],
 
-  // LESSON 5 (Next Week): The Rule of 72 (20 problems)
+  // Lesson 5 (Next Week): The Rule of 72 (20 problems)
   [
-    { prompt: "Using the Rule of 72: At an 8% annual return, how many YEARS does it take to double your money?", unit: "years", ans: 9, tol: 0.1, clue: "Divide the magic constant 72 by the annual percentage rate.", exp: "Years to double ≈ 72 ÷ 8 = 9 years." },
-    { prompt: "Using the Rule of 72: At a 6% annual return, how many YEARS does it take to double your money?", unit: "years", ans: 12, tol: 0.1, clue: "72 divided by the interest rate gives the doubling time.", exp: "Years to double ≈ 72 ÷ 6 = 12 years." },
-    { prompt: "Using the Rule of 72: At a 9% annual return, how many YEARS does it take to double your money?", unit: "years", ans: 8, tol: 0.1, clue: "Divide 72 by 9.", exp: "Years to double ≈ 72 ÷ 9 = 8 years." },
-    { prompt: "Using the Rule of 72: At a 12% annual return, how many YEARS does it take to double your money?", unit: "years", ans: 6, tol: 0.1, clue: "Divide 72 by 12.", exp: "Years to double ≈ 72 ÷ 12 = 6 years." },
-    { prompt: "Using the Rule of 72: At a 4% annual return, how many YEARS does it take to double your money?", unit: "years", ans: 18, tol: 0.1, clue: "Divide 72 by 4.", exp: "Years to double ≈ 72 ÷ 4 = 18 years." },
-    { prompt: "Using the Rule of 72: If inflation stays at 3% per year, how many YEARS until prices double?", unit: "years", ans: 24, tol: 0.1, clue: "The Rule of 72 works for inflation doubling times too!", exp: "Years for prices to double ≈ 72 ÷ 3 = 24 years." },
-    { prompt: "Using the Rule of 72: If credit card debt charges 24% interest, how many YEARS until unpaid debt doubles?", unit: "years", ans: 3, tol: 0.1, clue: "Divide 72 by the debt's interest rate.", exp: "Years for debt to double ≈ 72 ÷ 24 = 3 years." },
-    { prompt: "Using the Rule of 72: If inflation is 6% per year, how many YEARS until prices double?", unit: "years", ans: 12, tol: 0.1, clue: "Divide 72 by 6.", exp: "Years for prices to double ≈ 72 ÷ 6 = 12 years." },
-    { prompt: "Using the Rule of 72 in reverse: Someone claims your money will double in 4 years. What annual INTEREST RATE (in %) are they claiming?", unit: "%", ans: 18, tol: 0.1, clue: "Divide 72 by the number of years to find the implied rate.", exp: "Implied Rate ≈ 72 ÷ 4 years = 18% per year." },
-    { prompt: "Using the Rule of 72 in reverse: Someone claims your money will double in 2 years. What annual INTEREST RATE (in %) are they claiming?", unit: "%", ans: 36, tol: 0.1, clue: "72 divided by the years gives the percentage rate.", exp: "Implied Rate ≈ 72 ÷ 2 years = 36% per year." },
-    { prompt: "Using the Rule of 72 in reverse: You want your money to double in 10 years. What annual INTEREST RATE (in %) do you need?", unit: "%", ans: 7.2, tol: 0.1, clue: "Divide 72 by 10.", exp: "Required Rate ≈ 72 ÷ 10 years = 7.2% per year." },
-    { prompt: "Using the Rule of 72: At 8% interest, how many TIMES will $1,000 double over 18 years?", unit: "times", ans: 2, tol: 0.1, clue: "First find how many years one double takes, then see how many fit into 18 years.", exp: "72 ÷ 8 = 9 years per double. 18 ÷ 9 = 2 doublings." },
-    { prompt: "Using the Rule of 72: You start with $500 at 8% interest. Roughly how much will you have after 18 years (2 doublings)?", unit: "$", ans: 2000, tol: 10, clue: "Double $500 once, then double that result again.", exp: "$500 → $1,000 (9 yrs) → $2,000 (18 yrs)." },
-    { prompt: "Using the Rule of 72: At 9% interest, how many TIMES will $1,000 double over 24 years?", unit: "times", ans: 3, tol: 0.1, clue: "Find the doubling time at 9%, then divide 24 by that number.", exp: "72 ÷ 9 = 8 years per double. 24 ÷ 8 = 3 doublings." },
+    { prompt: "Using the Rule of 72: At an 8% annual return, how many YEARS does it take to double your money?", unit: "years", ans: 9, tol: 0.1, clue: "Divide the magic constant 72 by the annual percentage rate.", exp: "72 ÷ 8 = 9 years." },
+    { prompt: "Using the Rule of 72: At a 6% annual return, how many YEARS does it take to double your money?", unit: "years", ans: 12, tol: 0.1, clue: "72 divided by the interest rate gives the doubling time.", exp: "72 ÷ 6 = 12 years." },
+    { prompt: "Using the Rule of 72: At a 9% annual return, how many YEARS does it take to double your money?", unit: "years", ans: 8, tol: 0.1, clue: "Divide 72 by 9.", exp: "72 ÷ 9 = 8 years." },
+    { prompt: "Using the Rule of 72: At a 12% annual return, how many YEARS does it take to double your money?", unit: "years", ans: 6, tol: 0.1, clue: "Divide 72 by 12.", exp: "72 ÷ 12 = 6 years." },
+    { prompt: "Using the Rule of 72: At a 4% annual return, how many YEARS does it take to double your money?", unit: "years", ans: 18, tol: 0.1, clue: "Divide 72 by 4.", exp: "72 ÷ 4 = 18 years." },
+    { prompt: "Using the Rule of 72: If inflation stays at 3% per year, how many YEARS until prices double?", unit: "years", ans: 24, tol: 0.1, clue: "The Rule of 72 works for inflation doubling times too!", exp: "72 ÷ 3 = 24 years." },
+    { prompt: "Using the Rule of 72: If credit card debt charges 24% interest, how many YEARS until unpaid debt doubles?", unit: "years", ans: 3, tol: 0.1, clue: "Divide 72 by the debt's interest rate.", exp: "72 ÷ 24 = 3 years." },
+    { prompt: "Using the Rule of 72: If inflation is 6% per year, how many YEARS until prices double?", unit: "years", ans: 12, tol: 0.1, clue: "Divide 72 by 6.", exp: "72 ÷ 6 = 12 years." },
+    { prompt: "Using the Rule of 72 in reverse: Someone claims your money will double in 4 years. What annual INTEREST RATE (in %) are they claiming?", unit: "%", ans: 18, tol: 0.1, clue: "Divide 72 by the number of years to find the implied rate.", exp: "72 ÷ 4 = 18% per year." },
+    { prompt: "Using the Rule of 72 in reverse: Someone claims your money will double in 2 years. What annual INTEREST RATE (in %) are they claiming?", unit: "%", ans: 36, tol: 0.1, clue: "72 divided by the years gives the percentage rate.", exp: "72 ÷ 2 = 36% per year." },
+    { prompt: "Using the Rule of 72 in reverse: You want your money to double in 10 years. What annual INTEREST RATE (in %) do you need?", unit: "%", ans: 7.2, tol: 0.1, clue: "Divide 72 by 10.", exp: "72 ÷ 10 = 7.2% per year." },
+    { prompt: "Using the Rule of 72: At 8% interest, how many TIMES will $1,000 double over 18 years?", unit: "times", ans: 2, tol: 0.1, clue: "First find how many years one double takes, then see how many fit into 18 years.", exp: "9 yrs per double → 18 ÷ 9 = 2 doublings." },
+    { prompt: "Using the Rule of 72: You start with $500 at 8% interest. Roughly how much will you have after 18 years (2 doublings)?", unit: "$", ans: 2000, tol: 10, clue: "Double $500 once, then double that result again.", exp: "$500 → $1,000 → $2,000." },
+    { prompt: "Using the Rule of 72: At 9% interest, how many TIMES will $1,000 double over 24 years?", unit: "times", ans: 3, tol: 0.1, clue: "Find the doubling time at 9%, then divide 24 by that number.", exp: "8 yrs per double → 24 ÷ 8 = 3 doublings." },
     { prompt: "Using the Rule of 72: You start with $1,000 at 9% interest. Roughly how much will you have after 24 years (3 doublings)?", unit: "$", ans: 8000, tol: 50, clue: "Double $1,000 three times in a row.", exp: "$1,000 → $2,000 → $4,000 → $8,000." },
     { prompt: "Using the Rule of 72: At 18% interest, how many YEARS does it take to double?", unit: "years", ans: 4, tol: 0.1, clue: "Divide 72 by 18.", exp: "72 ÷ 18 = 4 years." },
     { prompt: "Using the Rule of 72: At 2% savings interest, how many YEARS does it take to double?", unit: "years", ans: 36, tol: 0.1, clue: "Divide 72 by 2.", exp: "72 ÷ 2 = 36 years." },
     { prompt: "Using the Rule of 72 in reverse: An investment doubled in 6 years. What was its approximate annual return (in %)?", unit: "%", ans: 12, tol: 0.1, clue: "Divide 72 by 6.", exp: "72 ÷ 6 = 12% per year." },
     { prompt: "Using the Rule of 72: At 7.2% interest, how many YEARS does it take to double?", unit: "years", ans: 10, tol: 0.1, clue: "Divide 72 by 7.2.", exp: "72 ÷ 7.2 = 10 years." },
-    { prompt: "Using the Rule of 72: You put $250 in at 12% interest. Roughly how much do you have after 12 years?", unit: "$", ans: 1000, tol: 10, clue: "How many 6-year doublings fit inside 12 years?", exp: "72 ÷ 12 = 6 years per double → 2 doubles in 12 years: $250 → $500 → $1,000." }
+    { prompt: "Using the Rule of 72: You put $250 in at 12% interest. Roughly how much do you have after 12 years?", unit: "$", ans: 1000, tol: 10, clue: "How many 6-year doublings fit inside 12 years?", exp: "6 yrs per double → 2 doubles: $250 → $500 → $1,000." }
   ],
 
-  // LESSON 6 (Next Week): Present Value & Discounting (20 problems)
+  // Lesson 6 (Next Week): Present Value & Discounting (20 problems)
   [
     { prompt: "Someone promises you $1,080 in 1 year. If you can earn 8% interest, what is the PRESENT VALUE of that promise today?", unit: "$", ans: 1000, tol: 0.5, clue: "Discount the future payout by dividing by (1 + interest rate).", exp: "PV = $1,080 ÷ 1.08 = $1,000." },
     { prompt: "Someone promises you $525 in 1 year. If you can earn 5% interest, what is the PRESENT VALUE today?", unit: "$", ans: 500, tol: 0.5, clue: "What starting amount grows by 5% to reach $525?", exp: "PV = $525 ÷ 1.05 = $500." },
     { prompt: "Someone promises you $212 in 1 year. If you can earn 6% interest, what is the PRESENT VALUE today?", unit: "$", ans: 200, tol: 0.5, clue: "Divide $212 by 1.06.", exp: "PV = $212 ÷ 1.06 = $200." },
     { prompt: "You win a prize paying $1,100 in 1 year. If your discount rate is 10%, what is the PRESENT VALUE today?", unit: "$", ans: 1000, tol: 0.5, clue: "Divide the future prize by (1 + 0.10).", exp: "PV = $1,100 ÷ 1.10 = $1,000." },
-    { prompt: "A relative offers $100 today OR $104 in 1 year. Your bank pays 6% interest. If you take $100 today and invest it, how much will you have in 1 year?", unit: "$", ans: 106, tol: 0.1, clue: "Grow today's $100 by your 6% bank rate to compare fairly.", exp: "$100 + ($100 × 6%) = $106, beating the $104 delayed offer." },
+    { prompt: "A relative offers $100 today OR $104 in 1 year. Your bank pays 6% interest. If you take $100 today and invest it, how much will you have in 1 year?", unit: "$", ans: 106, tol: 0.1, clue: "Grow today's $100 by your 6% bank rate to compare fairly.", exp: "$100 + ($100 × 6%) = $106." },
     { prompt: "Someone promises you $660 in 1 year. If you can earn 10% interest, what is the PRESENT VALUE today?", unit: "$", ans: 600, tol: 0.5, clue: "Divide $660 by 1.10.", exp: "PV = $660 ÷ 1.10 = $600." },
     { prompt: "Someone promises you $315 in 1 year. If you can earn 5% interest, what is the PRESENT VALUE today?", unit: "$", ans: 300, tol: 0.5, clue: "Divide $315 by 1.05.", exp: "PV = $315 ÷ 1.05 = $300." },
     { prompt: "Someone promises you $432 in 1 year. If you can earn 8% interest, what is the PRESENT VALUE today?", unit: "$", ans: 400, tol: 0.5, clue: "Divide $432 by 1.08.", exp: "PV = $432 ÷ 1.08 = $400." },
-    { prompt: "Someone promises you $1,210 in 2 years. If your discount rate is 10% per year, what is the PRESENT VALUE today?", unit: "$", ans: 1000, tol: 0.5, clue: "Divide by (1.10)^2 to discount back two full years.", exp: "PV = $1,210 ÷ (1.10)^2 = $1,210 ÷ 1.21 = $1,000." },
+    { prompt: "Someone promises you $1,210 in 2 years. If your discount rate is 10% per year, what is the PRESENT VALUE today?", unit: "$", ans: 1000, tol: 0.5, clue: "Divide by (1.10)^2 to discount back two full years.", exp: "PV = $1,210 ÷ 1.21 = $1,000." },
     { prompt: "Someone promises you $605 in 2 years. If your discount rate is 10% per year, what is the PRESENT VALUE today?", unit: "$", ans: 500, tol: 0.5, clue: "Divide $605 by (1.10)^2.", exp: "PV = $605 ÷ 1.21 = $500." },
     { prompt: "Someone promises you $1,000 in 1 year. If your discount rate is 5%, what is the PRESENT VALUE today? (Round to nearest cent)", unit: "$", ans: 952.38, tol: 0.2, clue: "Divide 1000 by 1.05.", exp: "PV = $1,000 ÷ 1.05 = $952.38." },
     { prompt: "Someone promises you $1,000 in 1 year. If your discount rate is 8%, what is the PRESENT VALUE today? (Round to nearest cent)", unit: "$", ans: 925.93, tol: 0.2, clue: "Divide 1000 by 1.08.", exp: "PV = $1,000 ÷ 1.08 = $925.93." },
@@ -727,18 +820,17 @@ const LESSON_QUIZZES = [
     { prompt: "Someone promises you $265 in 1 year. If your discount rate is 6%, what is the PRESENT VALUE today?", unit: "$", ans: 250, tol: 0.5, clue: "Divide 265 by 1.06.", exp: "PV = $265 ÷ 1.06 = $250." },
     { prompt: "Someone promises you $749 in 1 year. If your discount rate is 7%, what is the PRESENT VALUE today?", unit: "$", ans: 700, tol: 0.5, clue: "Divide 749 by 1.07.", exp: "PV = $749 ÷ 1.07 = $700." },
     { prompt: "Someone promises you $880 in 1 year. If your discount rate is 10%, what is the PRESENT VALUE today?", unit: "$", ans: 800, tol: 0.5, clue: "Divide 880 by 1.10.", exp: "PV = $880 ÷ 1.10 = $800." },
-    { prompt: "Someone promises you $1,060 in 1 year. If your discount rate is 6%, how much LESS is that promise worth today than $1,060?", unit: "$", ans: 60, tol: 0.5, clue: "Find the Present Value today ($1,000), then subtract it from $1,060.", exp: "PV = $1,060 ÷ 1.06 = $1,000. Discount = $1,060 − $1,000 = $60." },
+    { prompt: "Someone promises you $1,060 in 1 year. If your discount rate is 6%, how much LESS is that promise worth today than $1,060?", unit: "$", ans: 60, tol: 0.5, clue: "Find the Present Value today ($1,000), then subtract it from $1,060.", exp: "$1,060 − $1,000 = $60." },
     { prompt: "Someone promises you $1,560 in 1 year. If your discount rate is 4%, what is the PRESENT VALUE today?", unit: "$", ans: 1500, tol: 0.5, clue: "Divide 1560 by 1.04.", exp: "PV = $1,560 ÷ 1.04 = $1,500." },
     { prompt: "Someone promises you $2,200 in 1 year. If your discount rate is 10%, what is the PRESENT VALUE today?", unit: "$", ans: 2000, tol: 0.5, clue: "Divide 2200 by 1.10.", exp: "PV = $2,200 ÷ 1.10 = $2,000." },
-    { prompt: "Someone promises you $441 in 2 years. If your discount rate is 5% per year, what is the PRESENT VALUE today?", unit: "$", ans: 400, tol: 0.5, clue: "Divide 441 by (1.05)^2.", exp: "PV = $441 ÷ (1.05)^2 = $441 ÷ 1.1025 = $400." }
+    { prompt: "Someone promises you $441 in 2 years. If your discount rate is 5% per year, what is the PRESENT VALUE today?", unit: "$", ans: 400, tol: 0.5, clue: "Divide 441 by (1.05)^2.", exp: "PV = $441 ÷ 1.1025 = $400." }
   ]
 ];
 
 /* =========================================================================
-   FIRST-PRINCIPLES LESSON DEFINITIONS (Lessons 1–4 = Week 1 Taught Today; Lessons 5–7 = Next Week)
+   LESSONS (First-Principles Definitions, Equations, Examples & Visual Labs)
    ========================================================================= */
 const SLIDES = [
-  // LESSON 1 (Index 0) — Week 1: First Principles of Physical Cash vs. Real Value
   {
     week: 1,
     chipTitle: "1. Cash vs. Value",
@@ -747,45 +839,38 @@ const SLIDES = [
     concept: `
       <div class="fp-section">
         <span class="fp-label truth">1. First-Principles Truth</span>
-        <p>Money is not valuable because of the paper or numbers on a screen—money is only a <strong>claim on real goods and services</strong>. Two forces pull on your money every year: <strong>Interest</strong> adds dollars to your pile, while <strong>Inflation</strong> raises the price of everything you want to buy.</p>
+        <p>Money itself is just a scorekeeping token. Its real usefulness is <strong>purchasing power</strong>—what it can buy. Every year, <strong>Interest</strong> adds dollars while <strong>Inflation</strong> raises prices.</p>
       </div>
-
       <div class="fp-section">
         <span class="fp-label def">2. Core Definitions</span>
         <div class="def-grid">
-          <div class="def-item"><strong>Physical Money (Cash):</strong> The actual dollar count in your hand or bank account.</div>
-          <div class="def-item"><strong>Real Value of Money:</strong> Your purchasing power—how much stuff your cash can actually buy after accounting for rising prices.</div>
-          <div class="def-item"><strong>Interest Rate (Rate of Return):</strong> The percentage per year your cash grows.</div>
-          <div class="def-item"><strong>Inflation Rate:</strong> The percentage per year that prices rise across the economy.</div>
-          <div class="def-item"><strong>Real Rate of Return:</strong> <code>Interest Rate − Inflation Rate</code> (your true gain or loss in buying power).</div>
+          <div class="def-item"><strong>Physical Money (Cash):</strong> Actual dollar bills or account balance.</div>
+          <div class="def-item"><strong>Real Value of Money:</strong> What your money can actually buy after inflation.</div>
+          <div class="def-item"><strong>Interest Rate (Rate of Return):</strong> Annual % your cash grows.</div>
+          <div class="def-item"><strong>Inflation Rate:</strong> Annual % that prices rise.</div>
+          <div class="def-item"><strong>Real Rate of Return:</strong> <code>Interest Rate − Inflation Rate</code>.</div>
         </div>
       </div>
-
       <div class="fp-section">
         <span class="fp-label mech">3. First-Principles Equations (End of 1 Year)</span>
         <div class="math-block">
-          <strong>Physical Cash:</strong><br/>
-          Ending Cash = Starting Cash + Starting Cash × (Interest Rate)<br/><br/>
-          <strong>Real Value of Money:</strong><br/>
+          Ending Cash = Starting Cash + Starting Cash × (Interest Rate)<br/>
           Ending Value = Starting Value + Starting Value × (Interest Rate − Inflation Rate)
         </div>
       </div>
-
       <div class="fp-section">
         <span class="fp-label ex">4. Worked Example (Taught Today)</span>
         <div class="example-box">
-          <strong>Given:</strong> Starting Cash = <strong>$100</strong> | Interest Rate = <strong>5%/yr</strong> | Inflation = <strong>6%/yr</strong><br/><br/>
-          • <strong>Physical Money:</strong> $100 + ($100 × 5%) = $100 + $5 = <strong>$105</strong><br/>
-          • <strong>Real Rate of Return:</strong> 5% − 6% = <strong>−1%</strong><br/>
-          • <strong>Real Value:</strong> $100 + $100 × (5% − 6%) = $100 − $1 = <strong>$99</strong><br/><br/>
-          <em>Result:</em> You hold <strong>$105</strong> in physical cash, but your buying power fell to <strong>$99</strong>.
+          Start = <strong>$100</strong> | Interest = <strong>5%</strong> | Inflation = <strong>6%</strong><br/>
+          • Physical Cash = $100 + $100 × 5% = <strong>$105</strong><br/>
+          • Real Return = 5% − 6% = <strong>−1%</strong> → Real Value = $100 + $100 × (−1%) = <strong>$99</strong>.
         </div>
       </div>
     `,
     renderExplore: () => `
       <div>
         <div class="fp-label truth">Interactive 1-Year Simulator</div>
-        <h3 style="margin:0.25rem 0 0.75rem;">See Physical Cash vs. Real Value Move</h3>
+        <h3 style="margin:0.25rem 0 0.75rem;">Physical Cash vs. Real Value</h3>
         <div class="control-group">
           <div class="control-label"><span>Starting Cash</span><span class="val" id="s1-start-val">$100</span></div>
           <input type="range" id="s1-start" min="50" max="1000" step="50" value="100" oninput="updateS1()" />
@@ -803,13 +888,13 @@ const SLIDES = [
           <div class="stat-card"><div class="lbl">Real Rate of Return</div><div class="num amber" id="s1-realr">-1%</div></div>
           <div class="stat-card"><div class="lbl">Ending Real Value</div><div class="num accent" id="s1-val">$99.00</div></div>
         </div>
+        <div class="bar-visual" id="s1-bars"></div>
         <div class="example-box" id="s1-verdict"></div>
       </div>
     `,
     onMount: () => { if (activeTab === "learn") window.updateS1(); }
   },
 
-  // LESSON 2 (Index 1) — Week 1: The 3 Outcomes
   {
     week: 1,
     chipTitle: "2. The 3 Regimes",
@@ -818,36 +903,29 @@ const SLIDES = [
     concept: `
       <div class="fp-section">
         <span class="fp-label truth">1. First-Principles Truth</span>
-        <p>Because <code>Real Rate of Return = Interest Rate − Inflation Rate</code>, there are only <strong>three possible outcomes</strong> for your purchasing power over any year—determined entirely by comparing those two rates.</p>
+        <p>Your real purchasing power over a year depends only on whether your <strong>Interest Rate</strong> is below, equal to, or above the <strong>Inflation Rate</strong>.</p>
       </div>
-
       <div class="fp-section">
-        <span class="fp-label def">2. The Golden Rule of Value Preservation</span>
-        <div class="def-grid">
-          <div class="def-item"><strong>Rule:</strong> For money <em>not</em> to lose value, your <strong>Interest Rate must be equal to or greater than the Inflation Rate</strong> (<code>r ≥ i</code>).</div>
-        </div>
+        <span class="fp-label def">2. Rule Not to Lose Value</span>
+        <div class="def-item">Your <strong>Interest Rate must be equal to or greater than the Inflation Rate</strong> (<code>r ≥ i</code>).</div>
       </div>
-
       <div class="fp-section">
-        <span class="fp-label ex">3. All Three Cases Worked Out (On $100 Start, 6% Inflation)</span>
+        <span class="fp-label ex">3. Worked Cases ($100 Start, 6% Inflation)</span>
         <div class="math-block">
-          <strong>Case 1: Interest &lt; Inflation (5% &lt; 6%) → Loses Value</strong><br/>
-          Ending Value = $100 + $100 × (5% − 6%) = $100 − $1 = <strong>$99</strong><br/><br/>
-          <strong>Case 2: Interest = Inflation (6% = 6%) → Holds Value (Break-Even)</strong><br/>
-          Ending Value = $100 + $100 × (6% − 6%) = $100 + $0 = <strong>$100</strong><br/><br/>
-          <strong>Case 3: Interest &gt; Inflation (7% &gt; 6%) → Gains Real Value</strong><br/>
-          Ending Value = $100 + $100 × (7% − 6%) = $100 + $1 = <strong>$101</strong>
+          • Interest 5% &lt; Inflation 6% (−1% real) → <strong>$99</strong><br/>
+          • Interest 6% = Inflation 6% (0% real) → <strong>$100</strong><br/>
+          • Interest 7% &gt; Inflation 6% (+1% real) → <strong>$101</strong>
         </div>
       </div>
     `,
     renderExplore: () => `
       <div>
-        <div class="fp-label truth">Interactive Regime Switcher</div>
-        <h3 style="margin:0.25rem 0 0.75rem;">Compare All 3 Regimes on $100</h3>
+        <div class="fp-label truth">3-Regime Comparison</div>
+        <h3 style="margin:0.25rem 0 0.75rem;">Test Lose, Hold, and Gain</h3>
         <div style="display:flex;gap:0.5rem;margin-bottom:1rem;flex-wrap:wrap;">
-          <button class="primary" onclick="setCaseS2(5,6)">Regime 1: 5% vs 6% (Lose)</button>
-          <button onclick="setCaseS2(6,6)">Regime 2: 6% vs 6% (Hold)</button>
-          <button onclick="setCaseS2(7,6)">Regime 3: 7% vs 6% (Gain)</button>
+          <button class="primary" onclick="setCaseS2(5,6)">5% vs 6% (Lose)</button>
+          <button onclick="setCaseS2(6,6)">6% vs 6% (Hold)</button>
+          <button onclick="setCaseS2(7,6)">7% vs 6% (Gain)</button>
         </div>
         <div class="stat-row">
           <div class="stat-card"><div class="lbl">Physical Cash</div><div class="num green" id="s2-cash">$105.00</div></div>
@@ -860,7 +938,6 @@ const SLIDES = [
     onMount: () => { if (activeTab === "learn") window.setCaseS2(5, 6); }
   },
 
-  // LESSON 3 (Index 2) — Week 1: End of Year 2 & Changing Rates
   {
     week: 1,
     chipTitle: "3. Year 2 Rollover",
@@ -869,35 +946,23 @@ const SLIDES = [
     concept: `
       <div class="fp-section">
         <span class="fp-label truth">1. First-Principles Truth</span>
-        <p>Time moves forward in steps. Whatever you end Year 1 with becomes your <strong>new starting base</strong> for Year 2. Furthermore, interest rates and inflation rates change from year to year.</p>
+        <p>Year 2 starts from where Year 1 ended, using Year 2's new interest and inflation rates.</p>
       </div>
-
       <div class="fp-section">
-        <span class="fp-label def">2. Core Rule for Multi-Year Rollover</span>
-        <div class="def-grid">
-          <div class="def-item"><strong>Physical Cash Base:</strong> Year 2 starts with <strong>Year 1's Ending Physical Cash</strong> ($105)—so you earn Year 2 interest on your original $100 <em>plus</em> Year 1's $5 interest.</div>
-          <div class="def-item"><strong>Real Value Base:</strong> Year 2 starts with <strong>Year 1's Ending Real Value</strong> ($99) and applies Year 2's new real rate of return.</div>
-        </div>
-      </div>
-
-      <div class="fp-section">
-        <span class="fp-label ex">3. Worked Example: Year 2 (Taught Today)</span>
+        <span class="fp-label ex">2. Worked Example (Taught Today)</span>
         <div class="math-block">
-          <strong>Year 1 End:</strong> Physical Cash = <strong>$105</strong> | Real Value = <strong>$99</strong><br/>
-          <strong>Year 2 Rates:</strong> Interest = <strong>6%</strong> | Inflation = <strong>7%</strong><br/><br/>
-          <strong>Year 2 Physical Money:</strong><br/>
-          Ending Cash = $105 + ($105 × 6%) = $105 + $6.30 = <strong>$111.30</strong><br/><br/>
-          <strong>Year 2 Real Value:</strong><br/>
-          Real Return = 6% − 7% = <strong>−1%</strong><br/>
-          Ending Value = $99 + ($99 × −1%) = $99 − $0.99 = <strong>$98.01</strong> (~$98)
+          End of Year 1: Cash = <strong>$105</strong> | Real Value = <strong>$99</strong><br/>
+          Year 2 Rates: Interest = <strong>6%</strong> | Inflation = <strong>7%</strong><br/><br/>
+          Year 2 Cash = $105 + ($105 × 6%) = <strong>$111.30</strong><br/>
+          Year 2 Real Return = 6% − 7% = <strong>−1%</strong><br/>
+          Year 2 Real Value = $99 + ($99 × −1%) = <strong>$98.01</strong> (~$98)
         </div>
       </div>
     `,
     renderExplore: () => `
       <div>
-        <div class="fp-label truth">Year 2 Rate Explorer</div>
-        <h3 style="margin:0.25rem 0 0.65rem;">Adjust Year 2 Interest &amp; Inflation</h3>
-        <p style="font-size:0.88rem;">Starting Year 2 from Year 1's ending balances: <strong>$105 Physical Cash</strong> and <strong>$99 Real Value</strong>.</p>
+        <div class="fp-label truth">Year 2 Rollover Simulator</div>
+        <h3 style="margin:0.25rem 0 0.65rem;">From Year 1 ($105 Cash / $99 Value) to Year 2</h3>
         <div class="control-group">
           <div class="control-label"><span>Year 2 Interest Rate</span><span class="val" id="s3-r-val">6%</span></div>
           <input type="range" id="s3-r" min="0" max="12" step="1" value="6" oninput="updateS3()" />
@@ -917,53 +982,37 @@ const SLIDES = [
     onMount: () => { if (activeTab === "learn") window.updateS3(); }
   },
 
-  // LESSON 4 (Index 3) — Week 1: First-Year Word Problems Mastery
   {
     week: 1,
     chipTitle: "4. 1-Yr Word Lab",
     chipSub: "Week 1 • Practice",
-    title: "Mastering Every Piece of 1-Year Time Value",
+    title: "1-Year Word Problems: Solving Every Component",
     concept: `
       <div class="fp-section">
         <span class="fp-label truth">1. First-Principles Synthesis</span>
-        <p>Every 1-year time value problem connects just <strong>four variables</strong>: Starting Cash, Interest Rate (<code>r</code>), Inflation Rate (<code>i</code>), and the Ending Result (Cash or Real Value). If you know any three, you can solve for the fourth.</p>
+        <p>Practice solving for any missing piece in a 1-year problem: <strong>Ending Cash</strong>, <strong>Real Rate of Return</strong>, <strong>Ending Real Value</strong>, <strong>Break-Even Interest Rate</strong>, or <strong>Implied Inflation Rate</strong>.</p>
       </div>
-
       <div class="fp-section">
-        <span class="fp-label mech">2. The Five Questions You Can Solve in Year 1</span>
-        <div class="def-grid">
-          <div class="def-item"><strong>1. Ending Physical Cash:</strong> <code>Start + Start × r</code></div>
-          <div class="def-item"><strong>2. Real Rate of Return (%):</strong> <code>r − i</code></div>
-          <div class="def-item"><strong>3. Ending Real Value ($):</strong> <code>Start + Start × (r − i)</code></div>
-          <div class="def-item"><strong>4. Break-Even Interest Rate (%):</strong> Set <code>r = i</code> so Real Value stays unchanged.</div>
-          <div class="def-item"><strong>5. Missing Rate (r or i):</strong> Find the % change from Start to End, then use <code>Real Return = r − i</code>.</div>
+        <span class="fp-label mech">2. Core Relationships</span>
+        <div class="math-block">
+          End Cash = Start + Start × r<br/>
+          Real Return = r − i<br/>
+          End Real Value = Start + Start × (r − i)
         </div>
-      </div>
-
-      <div class="fp-section">
-        <span class="fp-label ex">3. Practice Instructions</span>
-        <p>Switch to the <strong>✏️ Practice Quiz (20 Problems)</strong> tab to solve 20 varied 1-year word problems. Use <strong>💡 Vague Clue</strong> if you need a nudge.</p>
       </div>
     `,
     renderExplore: () => `
       <div>
-        <div class="fp-label mech">1-Year Quick Reference</div>
-        <h3 style="margin:0.25rem 0 0.75rem;">How the 4 Variables Lock Together</h3>
-        <div class="math-block">
-          <strong>Physical Cash Path (ignores inflation):</strong><br/>
-          Start Cash ──[ × (1 + r) ]──▶ Ending Physical Cash<br/><br/>
-          <strong>Real Value Path (purchasing power):</strong><br/>
-          Start Value ──[ × (1 + r − i) ]──▶ Ending Real Value
-        </div>
+        <div class="fp-label mech">1-Year Formula Reference</div>
+        <h3 style="margin:0.25rem 0 0.75rem;">Ready for 20 Component Word Problems</h3>
         <div class="example-box">
-          <strong>Ready to Practice?</strong> Click the <strong>✏️ Practice Quiz (20 Problems)</strong> tab above to work through all 20 first-year word problems.
+          Click <strong>✏️ Practice Quiz</strong> above to solve all 20 first-year word problems with vague clues and your scratchpad.
         </div>
       </div>
     `,
     onMount: () => {}
   },
 
-  // LESSON 5 (Index 4) — Next Week (Week 2): Compounding Over Decades
   {
     week: 2,
     chipTitle: "5. Compounding",
@@ -972,41 +1021,17 @@ const SLIDES = [
     concept: `
       <div class="fp-section">
         <span class="fp-label truth">1. First-Principles Truth</span>
-        <p>In Lesson 3, you saw $105 earn 6% interest in Year 2—meaning you earned interest on your original $100 <em>and</em> on Year 1's $5 gain. When you repeat that year after year, growth stops being a straight line and becomes an <strong>exponential snowball</strong>.</p>
+        <p>Repeating returns year after year turns linear growth into exponential compounding: <code>FV = PV × (1 + r)^t</code>.</p>
       </div>
-
       <div class="fp-section">
-        <span class="fp-label def">2. Core Definitions</span>
-        <div class="def-grid">
-          <div class="def-item"><strong>Present Value (PV):</strong> Your starting amount of money today.</div>
-          <div class="def-item"><strong>Future Value (FV):</strong> What your money grows into after <code>t</code> years at annual compound rate <code>r</code>.</div>
-          <div class="def-item"><strong>Simple vs. Compound Interest:</strong> Simple interest pays a flat % only on your original deposit; compound interest pays % on your entire growing balance.</div>
-        </div>
-      </div>
-
-      <div class="fp-section">
-        <span class="fp-label mech">3. First-Principles Equation</span>
-        <div class="math-block">
-          <strong>Multi-Year Future Value:</strong><br/>
-          FV = PV × (1 + r)^t<br/>
-          <em>Notice:</em> Time (<code>t</code>) is an exponent—so starting 10 years earlier beats putting in 4× more cash later.
-        </div>
-      </div>
-
-      <div class="fp-section">
-        <span class="fp-label ex">4. Worked Example</span>
-        <div class="example-box">
-          Invest <strong>$1,000</strong> at <strong>10%</strong> compound interest for <strong>3 years</strong>:<br/>
-          • Year 1: $1,000 × 1.10 = $1,100<br/>
-          • Year 2: $1,100 × 1.10 = $1,210<br/>
-          • Year 3: $1,210 × 1.10 = <strong>$1,331</strong> ($331 total interest vs. $300 with simple interest).
-        </div>
+        <span class="fp-label ex">2. Worked Example</span>
+        <div class="math-block">$1,000 at 10% for 3 years → $1,000 × (1.10)^3 = <strong>$1,331</strong>.</div>
       </div>
     `,
     renderExplore: () => `
       <div>
         <div class="fp-label truth">Age 15 to 65 Wealth Race</div>
-        <h3 style="margin:0.25rem 0 0.75rem;">Why Starting Early Wins</h3>
+        <h3 style="margin:0.25rem 0 0.75rem;">Compare Early vs. Late Start</h3>
         <div class="control-group">
           <div class="control-label"><span>Monthly Investment</span><span class="val" id="s4-m-val">$100/mo</span></div>
           <input type="range" id="s4-m" min="50" max="500" step="25" value="100" oninput="updateS4()" />
@@ -1016,16 +1041,8 @@ const SLIDES = [
           <input type="range" id="s4-r" min="5" max="12" step="0.5" value="9" oninput="updateS4()" />
         </div>
         <div class="stat-row">
-          <div class="stat-card">
-            <div class="lbl">Maya (Age 15–25, then stops)</div>
-            <div class="num green" id="s4-maya">$609,450</div>
-            <div style="font-size:0.75rem;color:var(--muted);" id="s4-maya-in">Cash put in: $12,000</div>
-          </div>
-          <div class="stat-card">
-            <div class="lbl">Leo (Age 25–65, 40 yrs)</div>
-            <div class="num purple" id="s4-leo">$468,132</div>
-            <div style="font-size:0.75rem;color:var(--muted);" id="s4-leo-in">Cash put in: $48,000</div>
-          </div>
+          <div class="stat-card"><div class="lbl">Maya (10 yrs in)</div><div class="num green" id="s4-maya">$609,450</div><div style="font-size:0.75rem;color:var(--muted);" id="s4-maya-in">Cash put in: $12,000</div></div>
+          <div class="stat-card"><div class="lbl">Leo (40 yrs in)</div><div class="num purple" id="s4-leo">$468,132</div><div style="font-size:0.75rem;color:var(--muted);" id="s4-leo-in">Cash put in: $48,000</div></div>
         </div>
         <div class="example-box" id="s4-note"></div>
       </div>
@@ -1033,48 +1050,32 @@ const SLIDES = [
     onMount: () => { if (activeTab === "learn") window.updateS4(); }
   },
 
-  // LESSON 6 (Index 5) — Next Week (Week 2): The Rule of 72
   {
     week: 2,
     chipTitle: "6. Rule of 72",
     chipSub: "Next Week • Mental Math",
-    title: "The Rule of 72: Mental Doubling Math (Next Week)",
+    title: "The Rule of 72 (Next Week)",
     concept: `
       <div class="fp-section">
-        <span class="fp-label truth">1. First-Principles Truth</span>
-        <p>Humans struggle to calculate exponents like <code>(1.08)^9</code> in their heads. Because exponential growth follows a smooth logarithmic curve, dividing the number <strong>72</strong> by any steady percentage rate gives a remarkably accurate shortcut for <strong>doubling time</strong>.</p>
+        <span class="fp-label truth">1. First-Principles Shortcut</span>
+        <p>Divide <strong>72</strong> by an annual % rate to estimate doubling time: <code>Years ≈ 72 ÷ Rate</code>.</p>
       </div>
-
       <div class="fp-section">
-        <span class="fp-label mech">2. First-Principles Shortcut</span>
-        <div class="math-block">
-          <strong>Forward (Find Years to Double):</strong><br/>
-          Years to Double ≈ 72 ÷ Annual Rate (%)<br/><br/>
-          <strong>Reverse (Find Implied Rate):</strong><br/>
-          Annual Rate (%) ≈ 72 ÷ Years to Double
-        </div>
-      </div>
-
-      <div class="fp-section">
-        <span class="fp-label ex">3. Three Practical Uses</span>
-        <div class="example-box">
-          • <strong>Investing at 8%:</strong> 72 ÷ 8 = <strong>9 years</strong> to double your money.<br/>
-          • <strong>Inflation at 3%:</strong> 72 ÷ 3 = <strong>24 years</strong> for prices to double (cutting cash's buying power in half).<br/>
-          • <strong>Scam Detector:</strong> Someone promises to double your cash in 2 years → 72 ÷ 2 = <strong>36%/yr</strong> guaranteed (red flag!).
-        </div>
+        <span class="fp-label ex">2. Example</span>
+        <div class="math-block">At 8% return: 72 ÷ 8 = <strong>9 years</strong> to double.</div>
       </div>
     `,
     renderExplore: () => `
       <div>
-        <div class="fp-label truth">Rule of 72 Explorer</div>
-        <h3 style="margin:0.25rem 0 0.75rem;">Test Any Growth or Inflation Rate</h3>
+        <div class="fp-label truth">Rule of 72 Simulator</div>
+        <h3 style="margin:0.25rem 0 0.75rem;">Estimate Doubling Time</h3>
         <div class="control-group">
-          <div class="control-label"><span>Annual Rate (Return or Inflation)</span><span class="val" id="s5-r-val">8%</span></div>
+          <div class="control-label"><span>Annual Rate (%)</span><span class="val" id="s5-r-val">8%</span></div>
           <input type="range" id="s5-r" min="1" max="24" step="1" value="8" oninput="updateS5()" />
         </div>
         <div class="stat-row">
-          <div class="stat-card"><div class="lbl">Rule of 72 Shortcut</div><div class="num green" id="s5-est">9.0 years</div></div>
-          <div class="stat-card"><div class="lbl">Exact Logarithm Math</div><div class="num accent" id="s5-exact">9.01 years</div></div>
+          <div class="stat-card"><div class="lbl">Rule of 72</div><div class="num green" id="s5-est">9.0 years</div></div>
+          <div class="stat-card"><div class="lbl">Exact Math</div><div class="num accent" id="s5-exact">9.01 years</div></div>
         </div>
         <div class="example-box" id="s5-explain"></div>
       </div>
@@ -1082,57 +1083,35 @@ const SLIDES = [
     onMount: () => { if (activeTab === "learn") window.updateS5(); }
   },
 
-  // LESSON 7 (Index 6) — Next Week (Week 2): Present Value & Discounting
   {
     week: 2,
     chipTitle: "7. Present Value",
     chipSub: "Next Week • Discounting",
-    title: "Present Value: Running the Time Machine Backward (Next Week)",
+    title: "Present Value: Discounting Future Cash (Next Week)",
     concept: `
       <div class="fp-section">
         <span class="fp-label truth">1. First-Principles Truth</span>
-        <p>You can never compare a dollar today directly to a dollar in the future—they are in different time units. To compare them fairly, you must bring future money <strong>back to today</strong> by removing the interest you miss out on while waiting.</p>
+        <p>Bring future cash back to today's dollars: <code>PV = FV ÷ (1 + r)^t</code>.</p>
       </div>
-
       <div class="fp-section">
-        <span class="fp-label def">2. Core Definitions</span>
-        <div class="def-grid">
-          <div class="def-item"><strong>Discounting:</strong> The reverse of compounding—shrinking a future payout back to what it is worth today.</div>
-          <div class="def-item"><strong>Discount Rate:</strong> The annual return you could earn if you had the cash in hand today (your opportunity cost).</div>
-        </div>
-      </div>
-
-      <div class="fp-section">
-        <span class="fp-label mech">3. First-Principles Equation</span>
-        <div class="math-block">
-          <strong>1-Year Present Value:</strong> PV = FV ÷ (1 + r)<br/>
-          <strong>Multi-Year Present Value:</strong> PV = FV ÷ (1 + r)^t
-        </div>
-      </div>
-
-      <div class="fp-section">
-        <span class="fp-label ex">4. Worked Example</span>
-        <div class="example-box">
-          Someone promises you <strong>$1,080</strong> in 1 year, and you can earn <strong>8%</strong>:<br/>
-          PV = $1,080 ÷ (1 + 0.08) = <strong>$1,000 today</strong>.<br/>
-          Taking $1,000 today or $1,080 next year are mathematically identical!
-        </div>
+        <span class="fp-label ex">2. Worked Example</span>
+        <div class="math-block">$1,080 in 1 year at 8% → $1,080 ÷ 1.08 = <strong>$1,000 today</strong>.</div>
       </div>
     `,
     renderExplore: () => `
       <div>
         <div class="fp-label truth">1-Year Discounting Lab</div>
-        <h3 style="margin:0.25rem 0 0.75rem;">What Is a Future Payout Worth Today?</h3>
+        <h3 style="margin:0.25rem 0 0.75rem;">Present Value Today</h3>
         <div class="control-group">
           <div class="control-label"><span>Promised Payout in 1 Year</span><span class="val" id="s6-fv-val">$1,080</span></div>
           <input type="range" id="s6-fv" min="100" max="2000" step="20" value="1080" oninput="updateS6()" />
         </div>
         <div class="control-group">
-          <div class="control-label"><span>Discount Rate (Your Opportunity Cost)</span><span class="val" id="s6-r-val">8%</span></div>
+          <div class="control-label"><span>Discount Rate (%)</span><span class="val" id="s6-r-val">8%</span></div>
           <input type="range" id="s6-r" min="1" max="15" step="1" value="8" oninput="updateS6()" />
         </div>
         <div class="stat-row">
-          <div class="stat-card"><div class="lbl">Future Payout (1 Yr)</div><div class="num amber" id="s6-fv">$1,080.00</div></div>
+          <div class="stat-card"><div class="lbl">Future Payout</div><div class="num amber" id="s6-fv">$1,080.00</div></div>
           <div class="stat-card"><div class="lbl">Present Value Today</div><div class="num green" id="s6-pv">$1,000.00</div></div>
         </div>
         <div class="example-box" id="s6-explain"></div>
@@ -1143,7 +1122,7 @@ const SLIDES = [
 ];
 
 /* =========================================================================
-   PASSWORD UNLOCK / LOCK CONTROLS
+   PASSWORD, QUIZ, & NAVIGATION
    ========================================================================= */
 function handleTeacherUnlockBtn() {
   if (answersUnlocked) {
@@ -1158,14 +1137,9 @@ function handleTeacherUnlockBtn() {
     setTimeout(() => document.getElementById("pw-input").focus(), 50);
   }
 }
-
-function closePwModal() {
-  document.getElementById("pw-modal").classList.remove("open");
-}
-
+function closePwModal() { document.getElementById("pw-modal").classList.remove("open"); }
 function verifyPassword() {
-  const entered = document.getElementById("pw-input").value;
-  if (entered === WEEKLY_ANSWER_PASSWORD) {
+  if (document.getElementById("pw-input").value === WEEKLY_ANSWER_PASSWORD) {
     answersUnlocked = true;
     closePwModal();
     updateUnlockHeaderBtn();
@@ -1174,7 +1148,6 @@ function verifyPassword() {
     document.getElementById("pw-err").style.display = "block";
   }
 }
-
 function updateUnlockHeaderBtn() {
   const btn = document.getElementById("teacher-key-btn");
   if (answersUnlocked) {
@@ -1186,9 +1159,6 @@ function updateUnlockHeaderBtn() {
   }
 }
 
-/* =========================================================================
-   CURRICULUM STRIP & NAVIGATION
-   ========================================================================= */
 function renderCurriculumStrip() {
   const strip = document.getElementById("curriculum-strip");
   strip.innerHTML = SLIDES.map((s, i) => {
@@ -1219,9 +1189,7 @@ function renderLabPane() {
 
   const tabsHtml = `
     <div class="lab-tabs">
-      <button class="tab-btn ${activeTab === 'learn' ? 'active' : ''}" onclick="switchTab('learn')">
-        🎛️ Interactive Lab
-      </button>
+      <button class="tab-btn ${activeTab === 'learn' ? 'active' : ''}" onclick="switchTab('learn')">🎛️ Interactive Lab</button>
       <button class="tab-btn ${activeTab === 'quiz' ? 'active' : ''}" onclick="switchTab('quiz')">
         ✏️ Practice Quiz <span class="quiz-badge">${solvedCount}/20</span>
       </button>
@@ -1250,13 +1218,19 @@ function renderFullAnswerKey(sIdx) {
       <div class="k-e">${item.exp}</div>
     </div>
   `).join("");
+  return `<div><div class="fp-label def">Instructor Answer Key • Lesson ${sIdx + 1}</div><div class="key-list">${rows}</div></div>`;
+}
 
-  return `
-    <div>
-      <div class="fp-label def">Instructor Answer Key • Lesson ${sIdx + 1}</div>
-      <div class="key-list">${rows}</div>
-    </div>
-  `;
+function jumpToNextUnsolved(sIdx) {
+  for (let i = 0; i < 20; i++) {
+    const candidate = (currentQIdx[sIdx] + 1 + i) % 20;
+    if (!solvedSets[sIdx].has(candidate)) {
+      currentQIdx[sIdx] = candidate;
+      saveState();
+      renderLabPane();
+      return;
+    }
+  }
 }
 
 function renderQuizWorkbench(sIdx) {
@@ -1267,6 +1241,8 @@ function renderQuizWorkbench(sIdx) {
   const prevVal = lastInputs[sIdx][qIdx] !== undefined ? lastInputs[sIdx][qIdx] : "";
   const status = lastStatus[sIdx][qIdx];
   const showClue = !!clueShown[sIdx][qIdx];
+  const solvedCount = solvedSets[sIdx].size;
+  const wrongCount = wrongSets[sIdx].size;
 
   const gridHtml = list.map((_, i) => {
     let cls = "q-pill";
@@ -1277,11 +1253,8 @@ function renderQuizWorkbench(sIdx) {
   }).join("");
 
   let fbHtml = "";
-  if (status === "ok") {
-    fbHtml = `<div class="feedback show ok">✅ Correct!</div>`;
-  } else if (status === "err") {
-    fbHtml = `<div class="feedback show err">❌ Wrong — check your calculation and try again.</div>`;
-  }
+  if (status === "ok") fbHtml = `<div class="feedback show ok">✅ Correct!</div>`;
+  else if (status === "err") fbHtml = `<div class="feedback show err">❌ Wrong — check your calculation and try again.</div>`;
 
   const unlockedSolutionHtml = answersUnlocked
     ? `<div class="answer-key-box">
@@ -1292,6 +1265,10 @@ function renderQuizWorkbench(sIdx) {
 
   return `
     <div>
+      <div class="mastery-bar">
+        <span>Solved: <strong style="color:var(--green);">${solvedCount}/20</strong> • Needs Retry: <strong style="color:var(--rose);">${wrongCount}</strong></span>
+        <button style="padding:0.28rem 0.65rem;font-size:0.76rem;" onclick="jumpToNextUnsolved(${sIdx})">Next Unsolved →</button>
+      </div>
       <div class="q-grid">${gridHtml}</div>
 
       <div class="problem-box">
@@ -1299,21 +1276,11 @@ function renderQuizWorkbench(sIdx) {
           <span>Problem ${qIdx + 1} of 20</span>
           <span>${isSolved ? "✅ Solved" : "Calculate & Enter Answer"}</span>
         </div>
-
-        <p style="color:var(--text);font-size:1.02rem;font-weight:500;margin-bottom:0.85rem;">${item.prompt}</p>
-
+        <p style="color:var(--text);font-size:1.01rem;font-weight:500;margin-bottom:0.85rem;">${item.prompt}</p>
         <div class="input-row">
-          <input
-            type="number"
-            step="any"
-            id="student-ans-input"
-            placeholder="Type your calculated answer..."
-            value="${prevVal}"
-            onkeydown="if(event.key==='Enter') submitAnswer(${sIdx}, ${qIdx})"
-          />
+          <input type="number" step="any" id="student-ans-input" placeholder="Type your calculated answer..." value="${prevVal}" onkeydown="if(event.key==='Enter') submitAnswer(${sIdx}, ${qIdx})" />
           <span class="unit-tag">${item.unit}</span>
         </div>
-
         <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.85rem;">
           <button class="primary" onclick="submitAnswer(${sIdx}, ${qIdx})">Check Answer</button>
           <button onclick="revealClue(${sIdx}, ${qIdx})">💡 Vague Clue</button>
@@ -1322,11 +1289,7 @@ function renderQuizWorkbench(sIdx) {
             <button ${qIdx === 19 ? "disabled" : ""} onclick="selectQuestion(${sIdx}, ${qIdx + 1})">Next →</button>
           </div>
         </div>
-
-        <div class="clue-box ${showClue ? 'show' : ''}" id="clue-box">
-          <strong>Clue:</strong> ${item.clue}
-        </div>
-
+        <div class="clue-box ${showClue ? 'show' : ''}" id="clue-box"><strong>Clue:</strong> ${item.clue}</div>
         ${fbHtml}
         ${unlockedSolutionHtml}
       </div>
@@ -1337,11 +1300,13 @@ function renderQuizWorkbench(sIdx) {
 window.selectQuestion = (sIdx, qIdx) => {
   if (qIdx < 0 || qIdx >= 20) return;
   currentQIdx[sIdx] = qIdx;
+  saveState();
   renderLabPane();
 };
 
 window.revealClue = (sIdx, qIdx) => {
   clueShown[sIdx][qIdx] = true;
+  saveState();
   const el = document.getElementById("clue-box");
   if (el) el.classList.add("show");
 };
@@ -1354,16 +1319,15 @@ window.submitAnswer = (sIdx, qIdx) => {
   lastInputs[sIdx][qIdx] = raw;
 
   const item = LESSON_QUIZZES[sIdx][qIdx];
-  if (!isNaN(val) && Math.abs(val - item.ans) <= item.tol) {
+  if (!Number.isNaN(val) && Math.abs(val - item.ans) <= item.tol) {
     solvedSets[sIdx].add(qIdx);
     wrongSets[sIdx].delete(qIdx);
     lastStatus[sIdx][qIdx] = "ok";
   } else {
-    if (!solvedSets[sIdx].has(qIdx)) {
-      wrongSets[sIdx].add(qIdx);
-    }
+    if (!solvedSets[sIdx].has(qIdx)) wrongSets[sIdx].add(qIdx);
     lastStatus[sIdx][qIdx] = "err";
   }
+  saveState();
   renderCurriculumStrip();
   renderLabPane();
 };
@@ -1371,6 +1335,7 @@ window.submitAnswer = (sIdx, qIdx) => {
 function goSlide(idx) {
   if (idx < 0 || idx >= SLIDES.length) return;
   currentSlide = idx;
+  saveState();
   window.location.hash = `lesson-${idx + 1}`;
   const s = SLIDES[idx];
 
@@ -1383,12 +1348,7 @@ function goSlide(idx) {
     badge.className = "week-pill w2";
   }
 
-  document.getElementById("concept-pane").innerHTML = `
-    <div>
-      <h1>${s.title}</h1>
-      ${s.concept}
-    </div>
-  `;
+  document.getElementById("concept-pane").innerHTML = `<div><h1>${s.title}</h1>${s.concept}</div>`;
   document.getElementById("slide-counter").textContent = `Lesson ${idx + 1} of ${SLIDES.length} (${s.week === 1 ? "Week 1: Today's Lesson" : "Week 2: Next Week"})`;
   document.getElementById("prev-btn").disabled = idx === 0;
   document.getElementById("next-btn").disabled = idx === SLIDES.length - 1;
@@ -1396,20 +1356,16 @@ function goSlide(idx) {
   renderCurriculumStrip();
 }
 
-function toggleScratch() {
-  document.getElementById("scratchpad-drawer").classList.toggle("open");
-}
+function toggleScratch() { document.getElementById("scratchpad-drawer").classList.toggle("open"); }
 
 function runScratchCalc() {
   const expr = document.getElementById("calc-expr").value;
   const out = document.getElementById("calc-res");
   try {
-    if (!/^[0-9+\-*/().%\s]+$/.test(expr)) throw new Error("Invalid");
-    const sanitized = expr.replace(/(\d+(?:\.\d+)?)%/g, "($1/100)");
-    const val = Function('"use strict";return (' + sanitized + ')')();
-    out.textContent = "Result: " + (Number.isFinite(val) ? Number(val.toFixed(4)) : "Error");
+    const val = safeEvalMath(expr);
+    out.textContent = "Result: " + Number(val.toFixed(4));
   } catch {
-    out.textContent = "Result: Invalid expression";
+    out.textContent = "Result: Invalid math expression";
   }
 }
 
@@ -1417,7 +1373,7 @@ function copySlideLink() {
   navigator.clipboard?.writeText(window.location.href);
   const btn = document.getElementById("copy-link");
   btn.textContent = "✓ Copied!";
-  setTimeout(() => btn.textContent = "🔗 Copy Lesson Link", 1600);
+  setTimeout(() => btn.textContent = "🔗 Copy Link", 1600);
 }
 
 /* Interactive Simulators */
@@ -1436,6 +1392,16 @@ window.updateS1 = () => {
   document.getElementById("s1-cash").textContent = fmt(endCash);
   document.getElementById("s1-realr").textContent = (realR > 0 ? "+" : "") + realR + "%";
   document.getElementById("s1-val").textContent = fmt(endVal);
+
+  const maxScale = Math.max(start * 1.25, endCash, endVal, 100);
+  const cashPct = Math.max(0, Math.min(100, (endCash / maxScale) * 100));
+  const valPct = Math.max(0, Math.min(100, (endVal / maxScale) * 100));
+  document.getElementById("s1-bars").innerHTML = `
+    <div style="font-size:0.78rem;color:var(--muted);display:flex;justify-content:space-between;"><span>Physical Cash</span><span>${fmt(endCash)}</span></div>
+    <div class="bar-track"><div class="bar-fill" style="width:${cashPct}%;background:var(--green);"></div></div>
+    <div style="font-size:0.78rem;color:var(--muted);display:flex;justify-content:space-between;margin-top:0.55rem;"><span>Real Purchasing Power</span><span>${fmt(endVal)}</span></div>
+    <div class="bar-track"><div class="bar-fill" style="width:${valPct}%;background:var(--accent);"></div></div>
+  `;
 
   const v = document.getElementById("s1-verdict");
   if (realR < 0) {
@@ -1456,9 +1422,9 @@ window.setCaseS2 = (r, inf) => {
   document.getElementById("s2-rr").textContent = (realR > 0 ? "+" : "") + realR + "%";
   document.getElementById("s2-rv").textContent = fmt(endVal);
   document.getElementById("s2-steps").innerHTML = `
-    <strong>Step-by-Step Math ($100 Start, ${r}% Interest, ${inf}% Inflation):</strong><br/>
+    <strong>$100 Start, ${r}% Interest, ${inf}% Inflation:</strong><br/>
     Physical Cash = $100 + ($100 × ${r}%) = <strong>${fmt(endCash)}</strong><br/>
-    Real Value = $100 + $100 × (${r}% − ${inf}%) = $100 + $100 × (${realR}%) = <strong>${fmt(endVal)}</strong>
+    Real Value = $100 + $100 × (${r}% − ${inf}%) = <strong>${fmt(endVal)}</strong>
   `;
 };
 
@@ -1476,7 +1442,7 @@ window.updateS3 = () => {
   document.getElementById("s3-rr").textContent = (realR > 0 ? "+" : "") + realR + "%";
   document.getElementById("s3-rv").textContent = fmt(valY2);
   document.getElementById("s3-note").innerHTML =
-    `Year 2 Physical Cash: <code>$105 + $105 × ${r}% = ${fmt(cashY2)}</code><br/>Year 2 Real Value: <code>$99 + $99 × (${realR}%) = ${fmt(valY2)}</code>`;
+    `Year 2 Cash: <code>$105 + $105 × ${r}% = ${fmt(cashY2)}</code><br/>Year 2 Real Value: <code>$99 + $99 × (${realR}%) = ${fmt(valY2)}</code>`;
 };
 
 window.updateS4 = () => {
@@ -1495,8 +1461,7 @@ window.updateS4 = () => {
   document.getElementById("s4-leo").textContent = fmtInt(leoAt65);
   document.getElementById("s4-leo-in").textContent = `Cash put in: ${fmtInt(m * 480)}`;
 
-  const note = document.getElementById("s4-note");
-  note.innerHTML = mayaAt65 > leoAt65
+  document.getElementById("s4-note").innerHTML = mayaAt65 > leoAt65
     ? `<strong>Maya wins by ${fmtInt(mayaAt65 - leoAt65)}</strong> even though she stopped investing at age 25!`
     : `Slide the return up to 8–9% to see Maya pull ahead with 75% less cash invested.`;
 };
@@ -1524,8 +1489,9 @@ window.updateS6 = () => {
     `Investing ${fmt(pv)} today at ${r}% gives you ${fmt(pv)} + (${fmt(pv)} × ${r}%) = ${fmt(fv)} in 1 year.`;
 };
 
+loadState();
 const hashMatch = window.location.hash.match(/lesson-(\d+)/);
-const startSlide = hashMatch ? Math.min(Math.max(parseInt(hashMatch[1], 10) - 1, 0), SLIDES.length - 1) : 0;
+const startSlide = hashMatch ? Math.min(Math.max(parseInt(hashMatch[1], 10) - 1, 0), SLIDES.length - 1) : currentSlide;
 goSlide(startSlide);
 </script>
 </body>
